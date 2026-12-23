@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
+/**
  * @file    generic/condition.h
  * @brief   Generic condition variable primitives for libmetal.
  */
 
 #ifndef __METAL_CONDITION__H__
- #error "Include metal/condition.h instead of metal/generic/condition.h"
+ #error "Do not include this file directly, include <metal/condition.h> instead"
 #endif
 
 #ifndef __METAL_GENERIC_CONDITION__H__

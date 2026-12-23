@@ -5,16 +5,16 @@
  */
 
 /*
- * @file    version.h
- * @brief   Library version information for OpenAMP.
+ * @file	version.h
+ * @brief	Library version information for OpenAMP.
  */
 
 #ifndef __OPENAMP_VERSION__H__
- #define __OPENAMP_VERSION__H__
+#define __OPENAMP_VERSION__H__
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
 /** \defgroup versions Library Version Interfaces
  *  @{
@@ -70,12 +70,12 @@ extern int openamp_version_patch(void);
  *
  * @see PROJECT_VERSION
  */
-extern const char * openamp_version(void);
+extern const char *openamp_version(void);
 
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __OPENAMP_VERSION__H__ */
+#endif /* __OPENAMP_VERSION__H__ */

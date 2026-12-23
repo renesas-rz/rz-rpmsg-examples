@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
+/**
  * @file    generic/mutex.h
  * @brief   Generic mutex primitives for libmetal.
  */
 
 #ifndef __METAL_MUTEX__H__
- #error "Include metal/mutex.h instead of metal/generic/mutex.h"
+ #error "Do not include this file directly, include <metal/mutex.h> instead"
 #endif
 
 #ifndef __METAL_GENERIC_MUTEX__H__

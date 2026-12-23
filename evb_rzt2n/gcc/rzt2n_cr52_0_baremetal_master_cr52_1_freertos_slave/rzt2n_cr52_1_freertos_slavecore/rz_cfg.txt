@@ -350,7 +350,7 @@ FSP Configuration
     SCIE5ASYNCCLK: 75MHz
     SCIE6ASYNCCLK: 75MHz
     SCIE7ASYNCCLK: 75MHz
-    PLL2 is standby state
+    PLL2 is released from standby state
     PLL2 SSC Disabled
     MMF: 111.7kHz
     MRR: 1
@@ -1474,6 +1474,10 @@ FSP Configuration
     
   Module "FreeRTOS Port (rm_freertos_port)"
   Module "OpenAMP(generic)"
+    Virtio Driver: Enabled
+    Virtio Device: Enabled
+    Virtqueue RX Empty Notify: Disabled
+    
   Module "Inter-CPU IRQ (r_icu_inter_cpu_irq)"
     Parameter Checking: Enabled
     Nested Interrupt (Multiplex Interrupt): Disabled
@@ -1539,7 +1543,6 @@ FSP Configuration
     Optional Functions: uxTaskPriorityGet() Function: Enabled
     Optional Functions: vTaskDelete() Function: Enabled
     Optional Functions: vTaskSuspend() Function: Enabled
-    Optional Functions: xResumeFromISR() Function: Enabled
     Optional Functions: vTaskDelayUntil() Function: Enabled
     Optional Functions: vTaskDelay() Function: Enabled
     Optional Functions: xTaskGetSchedulerState() Function: Enabled
@@ -1547,7 +1550,6 @@ FSP Configuration
     Optional Functions: uxTaskGetStackHighWaterMark() Function: Disabled
     Optional Functions: xTaskGetIdleTaskHandle() Function: Disabled
     Optional Functions: eTaskGetState() Function: Disabled
-    Optional Functions: xEventGroupSetBitFromISR() Function: Enabled
     Optional Functions: xTimerPendFunctionCall() Function: Disabled
     Optional Functions: xTaskAbortDelay() Function: Disabled
     Optional Functions: xTaskGetHandle() Function: Disabled
@@ -1645,8 +1647,8 @@ FSP Configuration
       Baud: Baud Rate Modulation: Disabled
       Baud: Max Error (%): 5
       Baud: Synchronizer Bypass: Not Bypassed (The operation clock is SCInASYNCCLK)
-      Flow Controls: CTS/RTS Selection: Hardware RTS
-      Flow Controls: Software RTS Pin: Disabled
+      Flow Control: CTS/RTS Selection: Hardware RTS
+      Flow Control: Software RTS Pin: Disabled
       Extra: Clock Source: Internal Clock
       Extra: Start bit detection: Falling Edge
       Extra: Noise Filter: Disable
@@ -1655,6 +1657,7 @@ FSP Configuration
       Extra: RS-485: DE Pin Polarity: Active High
       Extra: RS-485: DE Pin Assertion Time: 1
       Extra: RS-485: DE Pin Negation Time: 1
+      Extra: TXI/TEI Synchronization Delay Cycles: 0
       Interrupts: Callback: uart_callback
       Interrupts: Receive Interrupt Priority: Priority 12
       Interrupts: Transmit Data Empty Interrupt Priority: Priority 12

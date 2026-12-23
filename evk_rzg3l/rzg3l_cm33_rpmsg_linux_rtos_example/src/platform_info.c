@@ -339,6 +339,7 @@ void platform_release_rpmsg_vdev (void * platform, struct rpmsg_device * rpdev)
     /* Need to free memory regions already allocated but not used anymore? */
     struct remoteproc          * rproc = platform;
     struct rpmsg_virtio_device * rpmsg_vdev;
+    struct virtio_device *vdev;
     struct remoteproc_priv     * prproc = rproc->priv;
     uint32_t semid;
 
@@ -354,8 +355,9 @@ void platform_release_rpmsg_vdev (void * platform, struct rpmsg_device * rpdev)
 #endif
 
     rpmsg_vdev = metal_container_of(rpdev, struct rpmsg_virtio_device, rdev);
+    vdev = rpmsg_vdev->vdev;
     rpmsg_deinit_vdev(rpmsg_vdev);
-    remoteproc_remove_virtio(rproc, rpmsg_vdev->vdev);
+    remoteproc_remove_virtio(rproc, vdev);
     metal_free_memory(rpmsg_vdev);
 }
 

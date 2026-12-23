@@ -235,7 +235,7 @@
                 </option>
                 <option>
                     <name>CCDefines</name>
-                    <state>VIRTIO_DRIVER_SUPPORT=1</state>
+                    <state />
                 </option>
                 <option>
                     <name>CCPreprocFile</name>
@@ -1091,12 +1091,12 @@
                         <buildSequence>postLink</buildSequence>
                         <outputs>
                             <file>
-<name>$TARGET_BPATH$.sbd</name>
+                                <name>$TARGET_BPATH$.sbd</name>
                             </file>
                         </outputs>
                         <dependencies>
                             <file>
-<name>$TARGET_PATH$</name>
+                                <name>$TARGET_PATH$</name>
                             </file>
                         </dependencies>
                     </buildAction>
@@ -1106,12 +1106,12 @@
                         <buildSequence>postLink</buildSequence>
                         <outputs>
                             <file>
-<name>$TARGET_PATH$.postbuildout</name>
+                                <name>$TARGET_PATH$.postbuildout</name>
                             </file>
                         </outputs>
                         <dependencies>
                             <file>
-<name>$TARGET_PATH$</name>
+                                <name>$TARGET_PATH$</name>
                             </file>
                         </dependencies>
                     </buildAction>
@@ -1353,7 +1353,7 @@
                 </option>
                 <option>
                     <name>CCDefines</name>
-                    <state>VIRTIO_DRIVER_SUPPORT=1</state>
+                    <state>NDEBUG</state>
                 </option>
                 <option>
                     <name>CCPreprocFile</name>
@@ -2209,12 +2209,12 @@
                         <buildSequence>postLink</buildSequence>
                         <outputs>
                             <file>
-<name>$TARGET_BPATH$.sbd</name>
+                                <name>$TARGET_BPATH$.sbd</name>
                             </file>
                         </outputs>
                         <dependencies>
                             <file>
-<name>$TARGET_PATH$</name>
+                                <name>$TARGET_PATH$</name>
                             </file>
                         </dependencies>
                     </buildAction>
@@ -2224,12 +2224,12 @@
                         <buildSequence>postLink</buildSequence>
                         <outputs>
                             <file>
-<name>$TARGET_PATH$.postbuildout</name>
+                                <name>$TARGET_PATH$.postbuildout</name>
                             </file>
                         </outputs>
                         <dependencies>
                             <file>
-<name>$TARGET_PATH$</name>
+                                <name>$TARGET_PATH$</name>
                             </file>
                         </dependencies>
                     </buildAction>

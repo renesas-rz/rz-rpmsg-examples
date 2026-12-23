@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
+/**
  * @file    generic/sleep.h
  * @brief   Generic sleep primitives for libmetal.
  */
 
 #ifndef __METAL_SLEEP__H__
- #error "Include metal/sleep.h instead of metal/generic/sleep.h"
+ #error "Do not include this file directly, include <metal/sleep.h> instead"
 #endif
 
 #ifndef __METAL_GENERIC_SLEEP__H__

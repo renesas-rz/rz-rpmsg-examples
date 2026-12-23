@@ -4,22 +4,22 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    time.h
- * @brief   Time primitives for libmetal.
+/**
+ * @file	time.h
+ * @brief	Time primitives for libmetal.
  */
 
 #ifndef __METAL_TIME__H__
- #define __METAL_TIME__H__
+#define __METAL_TIME__H__
 
- #include <stdint.h>
- #include <metal/sys.h>
+#include <stdint.h>
+#include <metal/sys.h>
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
-/** \defgroup time TIME Interfaces
+/** \defgroup time Time Interfaces
  *  @{
  */
 
@@ -34,8 +34,8 @@ unsigned long long metal_get_timestamp(void);
 
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_TIME__H__ */
+#endif /* __METAL_TIME__H__ */

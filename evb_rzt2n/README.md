@@ -60,13 +60,13 @@ This is the Cortex-R52 / Cortex-A55 RPMsg example to work with RZ Multi-OS Packa
 
 |Software|Version|
 |----|----|
-|e² studio|[2026-07](https://github.com/renesas/rz-fsp/releases/download/v4.2.0/setup_rzfsp_v4_2_0_e2s_v2026-07.exe)|
-|SEGGER J-Link|[9.44](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)|
+|e² studio|[2026-10](https://github.com/renesas/rz-fsp/releases/download/v4.3.0/setup_rzfsp_v4_3_0_e2s_v2026-10.exe)|
+|SEGGER J-Link|[9.70](https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack)|
 |GNU ARM Embedded for Cortex-R|[13.3.Rel1](https://developer.arm.com/downloads/-/gnu-a)|
 |GCC ARM A-Profile for Cortex-A|[13.2.Rel1](https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)|
 |IAR Embedded Workbench for Arm|[9.60.3](https://www.iar.com/embedded-development-tools/iar-embedded-workbench)|
-|FSP Smart Configurator|[2026-07](https://github.com/renesas/rz-fsp/releases/download/v4.2.0/setup_rzfsp_v4_2_0_rzsc_v2026-07.exe)|
-|RZ Flexible Software Package|[4.2.0](https://github.com/renesas/rz-fsp/releases/tag/v4.2.0)|
+|FSP Smart Configurator|[2026-10](https://github.com/renesas/rz-fsp/releases/download/v4.3.0/setup_rzfsp_v4_3_0_rzsc_v2026-10.exe)|
+|RZ Flexible Software Package|[4.3.0](https://github.com/renesas/rz-fsp/releases/tag/v4.3.0)|
 |Tera Term|-|
 
 - For more information to set up your development environment, refer to [Getting Started with Flexible Software Package](https://www.renesas.com/en/document/apn/rzt2-rzn2-getting-started-flexible-software-package).

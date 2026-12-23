@@ -4,26 +4,26 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    softirq.h
- * @brief   Soft Interrupt handling primitives for libmetal.
+/**
+ * @file	softirq.h
+ * @brief	Soft Interrupt handling primitives for libmetal.
  */
 
 #ifndef __METAL_SOFTIRQ__H__
- #define __METAL_SOFTIRQ__H__
+#define __METAL_SOFTIRQ__H__
 
- #include <metal/irq.h>
+#include <metal/irq.h>
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
-/** \defgroup soft irq Interrupt Handling Interfaces
+/** \defgroup softirq Soft Interrupt Handling Interfaces
  *  @{
  */
 
 /**
- * @brief   metal_softirq_init
+ * @brief	metal_softirq_init
  *
  * Initialize libmetal soft IRQs controller
  *
@@ -32,14 +32,14 @@ extern "C" {
 int metal_softirq_init(void);
 
 /**
- * @brief   metal_softirq_dispatch
+ * @brief	metal_softirq_dispatch
  *
  * Dispatch the pending soft IRQs
  */
 void metal_softirq_dispatch(void);
 
 /**
- * @brief   metal_softirq_allocate
+ * @brief	metal_softirq_allocate
  *
  * Allocate soft IRQs
  *
@@ -52,7 +52,7 @@ void metal_softirq_dispatch(void);
 int metal_softirq_allocate(int num);
 
 /**
- * @brief   metal_softirq_set
+ * @brief	metal_softirq_set
  *
  * Set soft IRQ to pending
  *
@@ -62,8 +62,8 @@ void metal_softirq_set(int irq);
 
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_SOFTIRQ__H__ */
+#endif /* __METAL_SOFTIRQ__H__ */

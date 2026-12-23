@@ -4,43 +4,42 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    gcc/compiler.h
- * @brief   GCC specific primitives for libmetal.
+/**
+ * @file	gcc/compiler.h
+ * @brief	GCC specific primitives for libmetal.
  */
 
 #ifndef __METAL_GCC_COMPILER__H__
- #define __METAL_GCC_COMPILER__H__
+#define __METAL_GCC_COMPILER__H__
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
- #define restrict            __restrict__
- #define metal_align(n)    __attribute__((aligned(n)))
- #define metal_weak          __attribute__((weak))
+#define restrict __restrict__
+#define metal_align(n) __attribute__((aligned(n)))
+#define metal_weak __attribute__((weak))
 
- #if defined(__STRICT_ANSI__)
-  #define metal_asm          __asm__
- #else
-
+#if defined(__STRICT_ANSI__)
+#define metal_asm __asm__
+#else
 /*
  * Even though __asm__ is always available in mainline GCC, we use asm in
  * the non-strict modes for compatibility with other compilers that define
  * __GNUC__
  */
-  #define metal_asm          asm
- #endif
+#define metal_asm asm
+#endif
 
- #define METAL_PACKED_BEGIN
- #define METAL_PACKED_END    __attribute__((__packed__))
+#define METAL_PACKED_BEGIN
+#define METAL_PACKED_END __attribute__((__packed__))
 
- #ifndef __deprecated
-  #define __deprecated       __attribute__((deprecated))
- #endif
+#ifndef __deprecated
+#define __deprecated	__attribute__((deprecated))
+#endif
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_GCC_COMPILER__H__ */
+#endif /* __METAL_GCC_COMPILER__H__ */

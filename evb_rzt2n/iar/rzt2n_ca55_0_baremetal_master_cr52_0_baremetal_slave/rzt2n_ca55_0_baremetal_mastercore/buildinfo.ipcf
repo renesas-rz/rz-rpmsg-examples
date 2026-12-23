@@ -41,16 +41,12 @@
                 <path>rz/board/rzt2n_evb/board_ethernet_phy.h</path>
             </group>
             <group name="linaro">
-                <group name="arm">
-                    <path>rz/linaro/libmetal/include/metal/processor/arm/atomic.h</path>
-                    <path>rz/linaro/libmetal/include/metal/processor/arm/cpu.h</path>
-                </group>
                 <group name="metal">
+                    <path>rz/linaro/libmetal/include/metal/atomic.h</path>
+                    <path>rz/linaro/libmetal/include/metal/cpu.h</path>
+                    <path>rz/linaro/libmetal/include/metal/errno.h</path>
                     <path>rz/linaro/libmetal/include/metal/compiler.h</path>
                     <path>rz/linaro/libmetal/include/metal/alloc.h</path>
-                    <path>rz/linaro/libmetal/include/metal/errno.h</path>
-                    <path>rz/linaro/libmetal/include/metal/cpu.h</path>
-                    <path>rz/linaro/libmetal/include/metal/atomic.h</path>
                 </group>
                 <group name="iar">
                     <path>rz/linaro/libmetal/include/metal/compiler/iar/errno.h</path>
@@ -60,35 +56,37 @@
                     <path>rz/linaro/libmetal/include/metal/compiler/gcc/atomic.h</path>
                 </group>
                 <group name="generic">
-                    <path>rz/linaro/libmetal/include/metal/system/generic/io.h</path>
-                    <path>rz/linaro/libmetal/include/metal/system/generic/log.h</path>
-                    <path>rz/linaro/libmetal/include/metal/system/generic/irq.h</path>
-                    <path>rz/linaro/libmetal/lib/system/generic/shmem.c</path>
-                    <path>rz/linaro/libmetal/lib/system/generic/init.c</path>
                     <path>rz/linaro/libmetal/include/metal/system/generic/cache.h</path>
-                    <path>rz/linaro/libmetal/include/metal/system/generic/condition.h</path>
-                    <path>rz/linaro/libmetal/include/metal/system/generic/assert.h</path>
-                    <path>rz/linaro/libmetal/lib/system/generic/io.c</path>
-                    <path>rz/linaro/libmetal/include/metal/system/generic/sys.h</path>
-                    <path>rz/linaro/libmetal/include/metal/system/generic/sleep.h</path>
-                    <path>rz/linaro/libmetal/lib/system/generic/device.c</path>
                     <path>rz/linaro/libmetal/lib/system/generic/irq.c</path>
+                    <path>rz/linaro/libmetal/include/metal/system/generic/condition.h</path>
+                    <path>rz/linaro/libmetal/lib/system/generic/device.c</path>
+                    <path>rz/linaro/libmetal/include/metal/system/generic/sleep.h</path>
+                    <path>rz/linaro/libmetal/lib/system/generic/init.c</path>
+                    <path>rz/linaro/libmetal/lib/system/generic/io.c</path>
+                    <path>rz/linaro/libmetal/lib/system/generic/shmem.c</path>
                     <path>rz/linaro/libmetal/include/metal/system/generic/mutex.h</path>
+                    <path>rz/linaro/libmetal/include/metal/system/generic/io.h</path>
+                    <path>rz/linaro/libmetal/include/metal/system/generic/assert.h</path>
+                    <path>rz/linaro/libmetal/include/metal/system/generic/sys.h</path>
                 </group>
                 <group name="rz">
                     <path>rz/linaro/libmetal/include/metal/system/generic/rz/sys.h</path>
                 </group>
                 <group name="open-amp">
+                    <path>rz/linaro/open-amp/MAINTAINERS.md</path>
                     <path>rz/linaro/open-amp/LICENSE.md</path>
                     <path>rz/linaro/open-amp/README.md</path>
-                    <path>rz/linaro/open-amp/MAINTAINERS.md</path>
                 </group>
                 <group name="openamp">
                     <path>rz/linaro/open-amp/lib/include/openamp/version.h</path>
                 </group>
+                <group name="internal">
+                    <path>rz/linaro/open-amp/lib/include/internal/utilities.h</path>
+                </group>
                 <group name="lib">
                     <path>rz/linaro/open-amp/lib/version.c</path>
                 </group>
+                <group name="a-profile" />
                 <path>rz/linaro/libmetal/MAINTAINERS.md</path>
                 <path>rz/linaro/libmetal/include/metal/time.h</path>
                 <path>rz/linaro/libmetal/include/metal/processor/generic/cpu.h</path>
@@ -154,6 +152,7 @@
                 <path>rz/linaro/open-amp/lib/rpmsg/rpmsg_virtio.c</path>
                 <path>rz/linaro/open-amp/lib/rpmsg/rpmsg_internal.h</path>
                 <path>rz/linaro/open-amp/lib/rpmsg/rpmsg.c</path>
+                <path>rz/linaro/open-amp/lib/utils/utilities.c</path>
             </group>
             <group name="fsp">
                 <path>rz/fsp/src/r_icu_inter_cpu_irq/r_icu_inter_cpu_irq.c</path>
@@ -241,35 +240,69 @@
                 <path>rz/fsp/inc/api/r_ioport_api.h</path>
             </group>
             <group name="arm">
+                <group name="metal" />
+                <group name="iar" />
+                <group name="gcc" />
+                <group name="generic" />
+                <group name="rz" />
+                <group name="open-amp" />
+                <group name="openamp" />
+                <group name="internal" />
+                <group name="lib" />
+                <group name="a-profile">
+                    <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/gicv2.h</path>
+                </group>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/cmsis_clang.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm4.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/cmsis_armclang.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_starmc1.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca35.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/armv7r.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/gicv2.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/cmsis_clang_r.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/cmsis_armclang_r.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/cmsis_iccarm_r.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/armv7r_cp15.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/armv8r_cp15.h.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/cmsis_gcc_r.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/r-profile/armv8r.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_sc000.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_sc300.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cr5.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cr52.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm35p.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm0plus.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm85.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/cmsis_armclang_a.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/armv7a.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/cmsis_iccarm_a.h</path>
-                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/cmsis_cp15.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/armv8a_cp15.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/armv7a_cp15.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/cmsis_gcc_a.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/cmsis_clang_a.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/irq_ctrl.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/a-profile/armv8a.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca53.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cr8.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cr4.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm33.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca7.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm23.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/cmsis_version.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca55.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm7.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca9.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm52.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm1.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/tz_context.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/cmsis_gcc.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/cmsis_compiler.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm0.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca57.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_ca5.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_starmc3.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cr7.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm55.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/armv8m_pmu.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/cmsis_clang_m.h</path>
@@ -278,15 +311,16 @@
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/armv7m_mpu.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/cmsis_iccarm_m.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/armv8m_mpu.h</path>
-                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/cmsis_tiarmclang_m.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/cmsis_armclang_m.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/m-profile/armv81m_pac.h</path>
+                <path>rz/arm/CMSIS_6/CMSIS/Core/Include/cmsis_iccarm.h</path>
                 <path>rz/arm/CMSIS_6/CMSIS/Core/Include/core_cm3.h</path>
                 <path>rz/arm/CMSIS_6/LICENSE</path>
             </group>
         </group>
         <group name="Build Configuration">
             <path>rz_cfg/fsp_cfg/r_ioport_cfg.h</path>
+            <path>rz_cfg/fsp_cfg/rm_openamp_cfg.h</path>
             <path>rz_cfg/fsp_cfg/r_icu_inter_cpu_irq_cfg.h</path>
             <path>rz_cfg/fsp_cfg/r_sci_uart_cfg.h</path>
             <path>rz_cfg/fsp_cfg/bsp/bsp_cfg.h</path>

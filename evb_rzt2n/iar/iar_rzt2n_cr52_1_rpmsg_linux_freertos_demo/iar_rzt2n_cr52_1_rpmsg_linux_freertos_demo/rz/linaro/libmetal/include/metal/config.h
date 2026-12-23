@@ -4,50 +4,49 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    config.h
- * @brief   Generated configuration settings for libmetal.
+/**
+ * @file	config.h
+ * @brief	Generated configuration settings for libmetal.
  */
 
 #ifndef __METAL_CONFIG__H__
- #define __METAL_CONFIG__H__
+#define __METAL_CONFIG__H__
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
 /** Library major version number. */
- #define METAL_VER_MAJOR    1
+#define METAL_VER_MAJOR		1
 
 /** Library minor version number. */
- #define METAL_VER_MINOR    6
+#define METAL_VER_MINOR		10
 
 /** Library patch level. */
- #define METAL_VER_PATCH    0
+#define METAL_VER_PATCH		0
 
 /** Library version string. */
- #define METAL_VER          "1.6.0"
+#define METAL_VER		"1.10.0"
 
 /** System type (linux, generic, ...). */
- #define METAL_SYSTEM       "generic"
- #define METAL_SYSTEM_GENERIC
+#define METAL_SYSTEM		"generic"
+#define METAL_SYSTEM_GENERIC
 
 /** Processor type (arm, x86_64, ...). */
- #define METAL_PROCESSOR    "arm"
- #define METAL_PROCESSOR_ARM
+#define METAL_PROCESSOR		"arm"
+#define METAL_PROCESSOR_ARM
 
 /** Machine type (zynq, zynqmp, ...). */
- #define METAL_MACHINE      "rz"
- #define METAL_MACHINE_RZ
+#define METAL_MACHINE		"rz"
+#define METAL_MACHINE_RZ
 
- #define HAVE_STDATOMIC_H
-
+#define HAVE_STDATOMIC_H
 /* #undef HAVE_FUTEX_H */
- #define HAVE_PROCESSOR_ATOMIC_H
- #define HAVE_PROCESSOR_CPU_H
+/* #undef HAVE_PROCESSOR_ATOMIC_H */
+/* #undef HAVE_PROCESSOR_CPU_H */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_CONFIG__H__ */
+#endif /* __METAL_CONFIG__H__ */

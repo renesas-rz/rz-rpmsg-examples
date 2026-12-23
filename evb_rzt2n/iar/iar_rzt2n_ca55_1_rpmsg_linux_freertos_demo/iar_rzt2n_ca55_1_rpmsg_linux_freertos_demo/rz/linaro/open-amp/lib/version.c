@@ -6,22 +6,22 @@
 
 #include <version_def.h>
 
-int openamp_version_major (void)
+int openamp_version_major(void)
 {
-    return OPENAMP_VERSION_MAJOR;
+	return OPENAMP_VERSION_MAJOR;
 }
 
-int openamp_version_minor (void)
+int openamp_version_minor(void)
 {
-    return OPENAMP_VERSION_MINOR;
+	return OPENAMP_VERSION_MINOR;
 }
 
-int openamp_version_patch (void)
+int openamp_version_patch(void)
 {
-    return OPENAMP_VERSION_PATCH;
+	return OPENAMP_VERSION_PATCH;
 }
 
-const char * openamp_version (void)
+const char *openamp_version(void)
 {
-    return OPENAMP_VERSION;
+	return OPENAMP_VERSION;
 }

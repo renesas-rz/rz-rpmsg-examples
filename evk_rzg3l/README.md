@@ -24,6 +24,7 @@ and FreeRTOS/BareMetal runs on the Cortex-M33, with support for Inter-Processor 
   - [Creating a Custom Project for RZ/G3SE](#creating-a-custom-project-for-rzg3se)
     - [Create a New Project](#create-a-new-project)
     - [Configure and Build the application](#configure-and-build-the-application)
+  - [Assignment of peripherals](#assignment-of-peripherals)
 
 ## Getting Started
 ### Sample Projects
@@ -36,14 +37,14 @@ and FreeRTOS/BareMetal runs on the Cortex-M33, with support for Inter-Processor 
 |Hardware|Version|
 |----|----|
 |[RZ/G3L-EVKIT](https://www.renesas.com/en/design-resources/boards-kits/rz-g3l-evkit)|-|
-|[Segger J-link](https://www.segger.com/products/debug-probes/j-link/)| J-Link BASE v11.0 (J-Link DLL v9.44) |
+|[Segger J-link](https://www.segger.com/products/debug-probes/j-link/)| J-Link BASE v11.0 (J-Link DLL v9.70) |
 
 
 |Software|Version|
 |----|----|
-|e<sup>2</sup> studio|2026-07 (26.07.0)|
+|e<sup>2</sup> studio|2026-10 (26.10.0)|
 |GNU ARM Embedded 13.3-Rel1|13.3.1.arm-13-24|
-|RZ FSP|4.2.0|
+|RZ FSP|4.3.0|
 |Tera Term|-|
 
 
@@ -63,9 +64,9 @@ The **rzg3l_cm33_rpmsg_linux_rtos_example** outputs the message tranfer progress
 <img src=./git_images/connection-board.png width="720">
 
 ### CM33 sample project setup
-1. Open e2 studio 2026-07, import **rzg3l_cm33_rpmsg_linux-rtos_example** from this repo to your workspace.
+1. Open e2 studio 2026-10, import **rzg3l_cm33_rpmsg_linux-rtos_example** from this repo to your workspace.
 2. (Optional for configuring RPMsg channel)
-By default, RPMsg channel 0 is configured to be used on CM33. If you would like to use channel 1, please open the property of **Main Task** on FSP Smart Configurator, specify 1 for **Thread Context**, and push **General Project Content** button to reflect the change to the source code.
+By default, RPMsg channel 0 is configured to be used on CM33. If you would like to use channel 1, please open the property of **Main Task** on FSP Smart Configurator, specify 1 for **Thread Context**, and push **General Project Content** button to reflect the change to the source code.<br>
 <img src=./git_images/change_RPMsg_channel.png width="720"><br>
 3. (Optional for remoteproc support)
     Change the value for ENABLE_REMOTEPROC defined in **src/platform_info.h** from 0 to 1 as shown below:
@@ -82,7 +83,7 @@ By default, RPMsg channel 0 is configured to be used on CM33. If you would like 
 ### CM33 sample program invocation
 #### CM33 sample program invocation with SEGGER J-Link
 1. Start debug project by choosing **rzg3l_cm33_rpmsg_linux-rtos_example Debug_Flat** or **rzg3l_cm33_rpmsg_linux-rtos_example Release_Flat**
-2. When Debug Perspective is opened, Program Counter (PC) should be located at the top of Warm_Reset_S function. Then, you need to press **Resume** button.
+2. When Debug Perspective is opened, Program Counter (PC) should be located at the top of Entry_Function_S function. Then, you need to press **Resume** button.
 3. Program stops at the top of main function. So, please click the same button as the previous step to start example.
 4. Now that CM33 sample project has started.
     Please note that CM33 sample program is waiting for the establishment of RPMsg channel between CM33 and CA55
@@ -325,7 +326,7 @@ and then power-cycle the board.
 | Setting | OFF | OFF | ON | **ON** | OFF | OFF |
 
 ##### CM33 sample project setup for CM33 cold boot
-1. Open e2 studio 2026-07, create a new CM33 project by selecting the board "RZ/G3L Evaluation Board Kit (SMARC) - Cortex-M33 cold boot".
+1. Open e2 studio 2026-10, create a new CM33 project by selecting the board "RZ/G3L Evaluation Board Kit (SMARC) - Cortex-M33 cold boot".
 2. Build the project. Upon a successful build, the generated `.srec` file can be found in the Debug and/or Release directory in accordance with the active Build Configuration.
 3. Deploy the generated `.srec` file using Flash Writer via QSPI as follow:
 
@@ -502,3 +503,11 @@ and then power-cycle the board.
 5. Confirm that the generated source files are created successfully.
 6. Add user application source files to the project.
 7. Build the project.
+
+## Assignment of peripherals
+
+The following table shows the expected assignment of peripherals to the FreeRTOS (CM33) in this example project, while all other devices remain assigned to the Linux (CA55) side.
+
+| Peripherals | Main core (CA55) | Sub core (CM33) | Remarks |
+|-------------|------------------|-----------------|---------|
+| GTM  | ch0-1 | ch2 | 0002-Set-OSTM2-as-critical-clock.patch |

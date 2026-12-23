@@ -38,7 +38,17 @@
  #error "Include metal/sys.h instead of metal/generic/rz/sys.h"
 #endif
 
+/* R9A09G087.h and R9A07G084.h use GB/MB as struct bitfield names.
+ * metal/utilities.h defines GB/MB as size macros, which causes a macro-expansion
+ * collision inside those device headers. Save and restore around bsp_api.h. */
+#pragma push_macro("MB")
+#pragma push_macro("GB")
+#undef MB
+#undef GB
 #include "bsp_api.h"
+#pragma pop_macro("GB")
+#pragma pop_macro("MB")
+#include "rm_openamp_cfg.h"
 #ifdef __cplusplus
 extern "C" {
 #endif

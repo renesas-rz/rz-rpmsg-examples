@@ -4,36 +4,36 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    irq.h
- * @brief   Interrupt handling primitives for libmetal.
+/**
+ * @file	irq.h
+ * @brief	Interrupt handling primitives for libmetal.
  */
 
 #ifndef __METAL_IRQ__H__
- #define __METAL_IRQ__H__
+#define __METAL_IRQ__H__
 
- #include <metal/list.h>
- #include <stdlib.h>
+#include <metal/list.h>
+#include <stdlib.h>
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
 /** \defgroup irq Interrupt Handling Interfaces
  *  @{
  */
 
 /** IRQ handled status */
- #define METAL_IRQ_NOT_HANDLED    0
- #define METAL_IRQ_HANDLED        1
+#define METAL_IRQ_NOT_HANDLED 0
+#define METAL_IRQ_HANDLED     1
 
 /**
- * @brief   type of interrupt handler
- * @param[in]   irq interrupt id
- * @param[in]   arg argument to pass to the handler
- * @return      irq handled status
+ * @brief	type of interrupt handler
+ * @param[in]	irq interrupt id
+ * @param[in]	arg argument to pass to the handler
+ * @return	irq handled status
  */
-typedef int (* metal_irq_handler)(int irq, void * arg);
+typedef int (*metal_irq_handler) (int irq, void *arg);
 
 /**
  * @brief      Register interrupt handler for interrupt.
@@ -48,7 +48,9 @@ typedef int (* metal_irq_handler)(int irq, void * arg);
  *                         will be passed to the interrupt handler.
  * @return     0 for success, non-zero on failure
  */
-int metal_irq_register(int irq, metal_irq_handler irq_handler, void * arg);
+int metal_irq_register(int irq,
+		       metal_irq_handler irq_handler,
+		       void *arg);
 
 /**
  * @brief      Unregister interrupt handler for interrupt.
@@ -56,9 +58,9 @@ int metal_irq_register(int irq, metal_irq_handler irq_handler, void * arg);
  * @param[in]  irq         interrupt id
  */
 static inline
-void metal_irq_unregister (int irq)
+void metal_irq_unregister(int irq)
 {
-    metal_irq_register(irq, 0, NULL);
+	metal_irq_register(irq, 0, NULL);
 }
 
 /**
@@ -74,7 +76,7 @@ unsigned int metal_irq_save_disable(void);
 void metal_irq_restore_enable(unsigned int flags);
 
 /**
- * @brief   metal_irq_enable
+ * @brief	metal_irq_enable
  *
  * Enables the given interrupt
  *
@@ -83,7 +85,7 @@ void metal_irq_restore_enable(unsigned int flags);
 void metal_irq_enable(unsigned int vector);
 
 /**
- * @brief   metal_irq_disable
+ * @brief	metal_irq_disable
  *
  * Disables the given interrupt
  *
@@ -91,12 +93,10 @@ void metal_irq_enable(unsigned int vector);
  */
 void metal_irq_disable(unsigned int vector);
 
- #include <metal/system/generic/irq.h>
-
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_IRQ__H__ */
+#endif /* __METAL_IRQ__H__ */

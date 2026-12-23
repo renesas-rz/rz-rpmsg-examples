@@ -4,37 +4,36 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    dma.h
- * @brief   DMA primitives for libmetal.
+/**
+ * @file	dma.h
+ * @brief	DMA primitives for libmetal.
  */
 
 #ifndef __METAL_DMA__H__
- #define __METAL_DMA__H__
+#define __METAL_DMA__H__
 
- #include <stdint.h>
- #include <metal/sys.h>
+#include <stdint.h>
+#include <metal/sys.h>
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
 /** \defgroup dma DMA Interfaces
  *  @{
  */
 
- #define METAL_DMA_DEV_R     1         /**< DMA direction, device read */
- #define METAL_DMA_DEV_W     2         /**< DMA direction, device write */
- #define METAL_DMA_DEV_WR    3         /**< DMA direction, device read/write */
+#define METAL_DMA_DEV_R  1 /**< DMA direction, device read */
+#define METAL_DMA_DEV_W  2 /**< DMA direction, device write */
+#define METAL_DMA_DEV_WR 3 /**< DMA direction, device read/write */
 
 /**
  * @brief scatter/gather list element structure
  */
-struct metal_sg
-{
-    void * virt;                       /**< CPU virtual address */
-    struct metal_io_region * io;       /**< IO region */
-    int len;                           /**< length */
+struct metal_sg {
+	void *virt; /**< CPU virtual address */
+	struct metal_io_region *io; /**< IO region */
+	int len; /**< length */
 };
 
 struct metal_device;
@@ -51,11 +50,11 @@ struct metal_device;
  * @param[out] sg_out    sg list of mapped memory
  * @return     number of mapped sg entries, -error on failure.
  */
-int metal_dma_map(struct metal_device * dev,
-                  uint32_t              dir,
-                  struct metal_sg     * sg_in,
-                  int                   nents_in,
-                  struct metal_sg     * sg_out);
+int metal_dma_map(struct metal_device *dev,
+		  uint32_t dir,
+		  struct metal_sg *sg_in,
+		  int nents_in,
+		  struct metal_sg *sg_out);
 
 /**
  * @brief      Unmap DMA memory
@@ -67,12 +66,15 @@ int metal_dma_map(struct metal_device * dev,
  * @param[in]  sg        sg list of mapped DMA memory
  * @param[in]  nents     number of sg list entries of DMA memory
  */
-void metal_dma_unmap(struct metal_device * dev, uint32_t dir, struct metal_sg * sg, int nents);
+void metal_dma_unmap(struct metal_device *dev,
+		     uint32_t dir,
+		     struct metal_sg *sg,
+		     int nents);
 
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_DMA__H__ */
+#endif /* __METAL_DMA__H__ */

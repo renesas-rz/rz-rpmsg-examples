@@ -4,21 +4,21 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    cache.h
- * @brief   CACHE operation primitives for libmetal.
+/**
+ * @file	cache.h
+ * @brief	CACHE operation primitives for libmetal.
  */
 
 #ifndef __METAL_CACHE__H__
- #define __METAL_CACHE__H__
+#define __METAL_CACHE__H__
 
- #include <metal/system/generic/cache.h>
+#include <metal/system/generic/cache.h>
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
-/** \defgroup cache CACHE Interfaces
+/** \defgroup cache Cache Interfaces
  *  @{
  */
 
@@ -30,9 +30,9 @@ extern "C" {
  *                 If addr is NULL, and len is 0,
  *                 It will flush the whole data cache.
  */
-static inline void metal_cache_flush (void * addr, unsigned int len)
+static inline void metal_cache_flush(void *addr, unsigned int len)
 {
-    __metal_cache_flush(addr, len);
+	__metal_cache_flush(addr, len);
 }
 
 /**
@@ -43,15 +43,15 @@ static inline void metal_cache_flush (void * addr, unsigned int len)
  *                 If addr is NULL, and len is 0,
  *                 It will invalidate the whole data cache.
  */
-static inline void metal_cache_invalidate (void * addr, unsigned int len)
+static inline void metal_cache_invalidate(void *addr, unsigned int len)
 {
-    __metal_cache_invalidate(addr, len);
+	__metal_cache_invalidate(addr, len);
 }
 
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_CACHE__H__ */
+#endif /* __METAL_CACHE__H__ */

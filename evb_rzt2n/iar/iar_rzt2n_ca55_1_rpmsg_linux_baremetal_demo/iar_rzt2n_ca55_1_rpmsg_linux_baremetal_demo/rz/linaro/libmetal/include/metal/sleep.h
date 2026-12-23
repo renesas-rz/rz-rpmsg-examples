@@ -4,19 +4,19 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-/*
- * @file    sleep.h
- * @brief   Sleep primitives for libmetal.
+/**
+ * @file	sleep.h
+ * @brief	Sleep primitives for libmetal.
  */
 
 #ifndef __METAL_SLEEP__H__
- #define __METAL_SLEEP__H__
+#define __METAL_SLEEP__H__
 
- #include <metal/system/generic/sleep.h>
+#include <metal/system/generic/sleep.h>
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 extern "C" {
- #endif
+#endif
 
 /** \defgroup sleep Sleep Interfaces
  *  @{
@@ -30,15 +30,16 @@ extern "C" {
  * @param[in]  usec      microsecond intervals
  * @return     0 on success, non-zero for failures
  */
-static inline int metal_sleep_usec (unsigned int usec)
+static inline int metal_sleep_usec(unsigned int usec)
 {
-    return __metal_sleep_usec(usec);
+	return __metal_sleep_usec(usec);
 }
 
 /** @} */
 
- #ifdef __cplusplus
+#ifdef __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* __METAL_SLEEP__H__ */
+#endif /* __METAL_SLEEP__H__ */
+

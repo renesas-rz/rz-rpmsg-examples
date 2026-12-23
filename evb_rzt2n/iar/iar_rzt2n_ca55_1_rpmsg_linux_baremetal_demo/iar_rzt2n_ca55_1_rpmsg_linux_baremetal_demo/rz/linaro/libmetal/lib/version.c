@@ -4,24 +4,29 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+/**
+ * @file	version.c
+ * @brief	Libmetal version information definition.
+ */
+
 #include <metal/config.h>
 
-int metal_ver_major (void)
+int metal_ver_major(void)
 {
-    return METAL_VER_MAJOR;
+	return METAL_VER_MAJOR;
 }
 
-int metal_ver_minor (void)
+int metal_ver_minor(void)
 {
-    return METAL_VER_MINOR;
+	return METAL_VER_MINOR;
 }
 
-int metal_ver_patch (void)
+int metal_ver_patch(void)
 {
-    return METAL_VER_PATCH;
+	return METAL_VER_PATCH;
 }
 
-const char * metal_ver (void)
+const char *metal_ver(void)
 {
-    return METAL_VER;
+	return METAL_VER;
 }

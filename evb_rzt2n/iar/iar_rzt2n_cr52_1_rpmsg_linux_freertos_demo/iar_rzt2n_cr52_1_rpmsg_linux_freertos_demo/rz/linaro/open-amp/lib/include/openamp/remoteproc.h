@@ -10,19 +10,19 @@
  */
 
 #ifndef REMOTEPROC_H
- #define REMOTEPROC_H
+#define REMOTEPROC_H
 
- #include <metal/io.h>
- #include <metal/mutex.h>
- #include <metal/compiler.h>
+#include <metal/io.h>
+#include <metal/mutex.h>
+#include <metal/compiler.h>
 
- #if defined __cplusplus
+#if defined __cplusplus
 extern "C" {
- #endif
+#endif
 
- #define RSC_NOTIFY_ID_ANY     0xFFFFFFFFU
+#define RSC_NOTIFY_ID_ANY 0xFFFFFFFFU
 
- #define RPROC_MAX_NAME_LEN    32
+#define RPROC_MAX_NAME_LEN 32
 
 /**
  * @brief Resource table header
@@ -48,19 +48,18 @@ extern "C" {
  * each of which begins with a resource entry header.
  */
 METAL_PACKED_BEGIN
-struct resource_table
-{
-    /** Version number */
-    uint32_t ver;
+struct resource_table {
+	/** Version number */
+	uint32_t ver;
 
-    /** Number of resource entries */
-    uint32_t num;
+	/** Number of resource entries */
+	uint32_t num;
 
-    /** Reserved (must be zero) */
-    uint32_t reserved[2];
+	/** Reserved (must be zero) */
+	uint32_t reserved[2];
 
-    /** Array of offsets pointing at the various resource entries */
-    uint32_t offset[0];
+	/** Array of offsets pointing at the various resource entries */
+	uint32_t offset[0];
 } METAL_PACKED_END;
 
 /**
@@ -71,13 +70,12 @@ struct resource_table
  * this header, and it should be parsed according to the resource type.
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_hdr
-{
-    /** Resource type matching the type field of the structure in \ref data */
-    uint32_t type;
+struct fw_rsc_hdr {
+	/** Resource type matching the type field of the structure in \ref data */
+	uint32_t type;
 
-    /** Resource data */
-    uint8_t data[0];
+	/** Resource data */
+	uint8_t data[0];
 } METAL_PACKED_END;
 
 /**
@@ -91,45 +89,38 @@ struct fw_rsc_hdr
  * check the validity of an index before the lookup table is accessed, so
  * please update it as needed.
  */
-enum fw_resource_type
-{
-    /** carveout resource
-     *
-     *  Request for allocation of a physically contiguous memory region.
-     */
-    RSC_CARVEOUT = 0,
-
-    /** device memory resource
-     *
-     *  Request to iommu_map a memory-based peripheral.
-     */
-    RSC_DEVMEM = 1,
-
-    /** trace resource
-     *
-     *  Announces the availability of a trace buffer into which the remote remoteproc will be
-     *  writing logs.
-     */
-    RSC_TRACE = 2,
-
-    /** virtio device resource
-     *
-     *  Declare support for a virtio device, and serve as its virtio header.
-     */
-    RSC_VDEV = 3,
-
-    /** end of the generic resources */
-    RSC_LAST = 4,
-
-    /** Start of the vendor specific resource types range */
-    RSC_VENDOR_START = 128,
-
-    /** End of the vendor specific resource types range */
-    RSC_VENDOR_END = 512,
+enum fw_resource_type {
+	/** carveout resource
+	 *
+	 *  Request for allocation of a physically contiguous memory region.
+	 */
+	RSC_CARVEOUT = 0,
+	/** device memory resource
+	 *
+	 *  Request to iommu_map a memory-based peripheral.
+	 */
+	RSC_DEVMEM = 1,
+	/** trace resource
+	 *
+	 *  Announces the availability of a trace buffer into which the remote remoteproc will be
+	 *  writing logs.
+	 */
+	RSC_TRACE = 2,
+	/** virtio device resource
+	 *
+	 *  Declare support for a virtio device, and serve as its virtio header.
+	 */
+	RSC_VDEV = 3,
+	/** end of the generic resources */
+	RSC_LAST = 4,
+	/** Start of the vendor specific resource types range */
+	RSC_VENDOR_START = 128,
+	/** End of the vendor specific resource types range */
+	RSC_VENDOR_END = 512,
 };
 
- #define FW_RSC_U64_ADDR_ANY    0xFFFFFFFFFFFFFFFFUL
- #define FW_RSC_U32_ADDR_ANY    0xFFFFFFFFUL
+#define FW_RSC_U64_ADDR_ANY 0xFFFFFFFFFFFFFFFFUL
+#define FW_RSC_U32_ADDR_ANY 0xFFFFFFFFUL
 
 /**
  * @brief Resource table physically contiguous memory request entry
@@ -165,28 +156,27 @@ enum fw_resource_type
  * change this to happen _only_ when explicitly required by the hardware.
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_carveout
-{
-    /** Resource carveout has type 0 */
-    uint32_t type;
+struct fw_rsc_carveout {
+	/** Resource carveout has type 0 */
+	uint32_t type;
 
-    /** Device address */
-    uint32_t da;
+	/** Device address */
+	uint32_t da;
 
-    /** Physical address */
-    uint32_t pa;
+	/** Physical address */
+	uint32_t pa;
 
-    /** Length in bytes */
-    uint32_t len;
+	/** Length in bytes */
+	uint32_t len;
 
-    /** IOMMU protection flags */
-    uint32_t flags;
+	/** IOMMU protection flags */
+	uint32_t flags;
 
-    /** Reserved (must be zero) */
-    uint32_t reserved;
+	/** Reserved (must be zero) */
+	uint32_t reserved;
 
-    /** Optional human-readable name of the requested memory region used for debugging */
-    uint8_t name[RPROC_MAX_NAME_LEN];
+	/** Optional human-readable name of the requested memory region used for debugging */
+	uint8_t name[RPROC_MAX_NAME_LEN];
 } METAL_PACKED_END;
 
 /**
@@ -207,28 +197,27 @@ struct fw_rsc_carveout
  * access to physical addresses that are outside those ranges.
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_devmem
-{
-    /** IOMMU mapping request has type 1 */
-    uint32_t type;
+struct fw_rsc_devmem {
+	/** IOMMU mapping request has type 1 */
+	uint32_t type;
 
-    /** Device address */
-    uint32_t da;
+	/** Device address */
+	uint32_t da;
 
-    /** Physical address to map */
-    uint32_t pa;
+	/** Physical address to map */
+	uint32_t pa;
 
-    /** Length of the mapping in bytes */
-    uint32_t len;
+	/** Length of the mapping in bytes */
+	uint32_t len;
 
-    /** IOMMU protection flags */
-    uint32_t flags;
+	/** IOMMU protection flags */
+	uint32_t flags;
 
-    /** Reserved (must be zero) */
-    uint32_t reserved;
+	/** Reserved (must be zero) */
+	uint32_t reserved;
 
-    /** Optional human-readable name of the requested memory region used for debugging */
-    uint8_t name[RPROC_MAX_NAME_LEN];
+	/** Optional human-readable name of the requested memory region used for debugging */
+	uint8_t name[RPROC_MAX_NAME_LEN];
 } METAL_PACKED_END;
 
 /**
@@ -241,22 +230,21 @@ struct fw_rsc_devmem
  * user via debugfs entries (called trace0, trace1, etc..).
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_trace
-{
-    /** Trace buffer entry has type 2 */
-    uint32_t type;
+struct fw_rsc_trace {
+	/** Trace buffer entry has type 2 */
+	uint32_t type;
 
-    /** Device address of the buffer */
-    uint32_t da;
+	/** Device address of the buffer */
+	uint32_t da;
 
-    /** Length of the buffer in bytes */
-    uint32_t len;
+	/** Length of the buffer in bytes */
+	uint32_t len;
 
-    /** Reserved (must be zero) */
-    uint32_t reserved;
+	/** Reserved (must be zero) */
+	uint32_t reserved;
 
-    /** Optional human-readable name of the requested memory region used for debugging */
-    uint8_t name[RPROC_MAX_NAME_LEN];
+	/** Optional human-readable name of the requested memory region used for debugging */
+	uint8_t name[RPROC_MAX_NAME_LEN];
 } METAL_PACKED_END;
 
 /**
@@ -266,30 +254,29 @@ struct fw_rsc_trace
  * \ref fw_rsc_vdev resource type.
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_vdev_vring
-{
-    /**
-     * The device address where the remoteproc is expecting the vring, or
-     * FW_RSC_U32_ADDR_ANY/FW_RSC_U64_ADDR_ANY to indicate that dynamic
-     * allocation of the vring's device address is supported
-     */
-    uint32_t da;
+struct fw_rsc_vdev_vring {
+	/**
+	 * The device address where the remoteproc is expecting the vring, or
+	 * FW_RSC_U32_ADDR_ANY/FW_RSC_U64_ADDR_ANY to indicate that dynamic
+	 * allocation of the vring's device address is supported
+	 */
+	uint32_t da;
 
-    /** The alignment between the consumer and producer parts of the vring */
-    uint32_t align;
+	/** The alignment between the consumer and producer parts of the vring */
+	uint32_t align;
 
-    /** Number of buffers supported by this vring (must be power of two) */
-    uint32_t num;
+	/** Number of buffers supported by this vring (must be power of two) */
+	uint32_t num;
 
-    /**
-     * A unique rproc-wide notify index for this vring. This notify index is
-     * used when kicking a remote remoteproc, to let it know that this vring
-     * is triggered
-     */
-    uint32_t notifyid;
+	/**
+	 * A unique rproc-wide notify index for this vring. This notify index is
+	 * used when kicking a remote remoteproc, to let it know that this vring
+	 * is triggered
+	 */
+	uint32_t notifyid;
 
-    /** Reserved (must be zero) */
-    uint32_t reserved;
+	/** Reserved (must be zero) */
+	uint32_t reserved;
 } METAL_PACKED_END;
 
 /**
@@ -314,47 +301,46 @@ struct fw_rsc_vdev_vring
  * spec).
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_vdev
-{
-    /** Virtio device header has type 3 */
-    uint32_t type;
+struct fw_rsc_vdev {
+	/** Virtio device header has type 3 */
+	uint32_t type;
 
-    /** Virtio device id (as in virtio_ids.h) */
-    uint32_t id;
+	/** Virtio device id (as in virtio_ids.h) */
+	uint32_t id;
 
-    /**
-     * A unique rproc-wide notify index for this vdev. This notify index is
-     * used when kicking a remote remoteproc, to let it know that the
-     * status/features of this vdev have changes.
-     */
-    uint32_t notifyid;
+	/**
+	 * A unique rproc-wide notify index for this vdev. This notify index is
+	 * used when kicking a remote remoteproc, to let it know that the
+	 * status/features of this vdev have changes.
+	 */
+	uint32_t notifyid;
 
-    /** The virtio device features supported by the firmware */
-    uint32_t dfeatures;
+	/** The virtio device features supported by the firmware */
+	uint32_t dfeatures;
 
-    /**
-     * A place holder used by the host to write back the negotiated features
-     * that are supported by both sides
-     */
-    uint32_t gfeatures;
+	/**
+	 * A place holder used by the host to write back the negotiated features
+	 * that are supported by both sides
+	 */
+	uint32_t gfeatures;
 
-    /**
-     * The size of the virtio config space of this vdev. The config space lies
-     * in the resource table immediate after this vdev header
-     */
-    uint32_t config_len;
+	/**
+	 * The size of the virtio config space of this vdev. The config space lies
+	 * in the resource table immediate after this vdev header
+	 */
+	uint32_t config_len;
 
-    /** A place holder where the host will indicate its virtio progress */
-    uint8_t status;
+	/** A place holder where the host will indicate its virtio progress */
+	uint8_t status;
 
-    /** Number of vrings described in this vdev header */
-    uint8_t num_of_vrings;
+	/** Number of vrings described in this vdev header */
+	uint8_t num_of_vrings;
 
-    /** Reserved (must be zero) */
-    uint8_t reserved[2];
+	/** Reserved (must be zero) */
+	uint8_t reserved[2];
 
-    /** An array of \ref num_of_vrings entries of \ref fw_rsc_vdev_vring */
-    struct fw_rsc_vdev_vring vring[0];
+	/** An array of \ref num_of_vrings entries of \ref fw_rsc_vdev_vring */
+	struct fw_rsc_vdev_vring vring[0];
 } METAL_PACKED_END;
 
 /**
@@ -367,13 +353,12 @@ struct fw_rsc_vdev
  * such as vdevs, vrings.
  */
 METAL_PACKED_BEGIN
-struct fw_rsc_vendor
-{
-    /** Vendor specific resource type can be values 128-512 */
-    uint32_t type;
+struct fw_rsc_vendor {
+	/** Vendor specific resource type can be values 128-512 */
+	uint32_t type;
 
-    /** Length of the resource */
-    uint32_t len;
+	/** Length of the resource */
+	uint32_t len;
 } METAL_PACKED_END;
 
 struct loader_ops;
@@ -381,25 +366,24 @@ struct image_store_ops;
 struct remoteproc_ops;
 
 /** @brief Memory used by the remote processor */
-struct remoteproc_mem
-{
-    /** Device memory */
-    metal_phys_addr_t da;
+struct remoteproc_mem {
+	/** Device memory */
+	metal_phys_addr_t da;
 
-    /** Physical memory */
-    metal_phys_addr_t pa;
+	/** Physical memory */
+	metal_phys_addr_t pa;
 
-    /** Size of the memory */
-    size_t size;
+	/** Size of the memory */
+	size_t size;
 
-    /** Optional human-readable name of the memory region */
-    char name[RPROC_MAX_NAME_LEN];
+	/** Optional human-readable name of the memory region */
+	char name[RPROC_MAX_NAME_LEN];
 
-    /** Pointer to the I/O region */
-    struct metal_io_region * io;
+	/** Pointer to the I/O region */
+	struct metal_io_region *io;
 
-    /** List node */
-    struct metal_list node;
+	/** List node */
+	struct metal_list node;
 };
 
 /**
@@ -409,43 +393,42 @@ struct remoteproc_mem
  * processor instance. This structure acts as a prime parameter to use
  * the remoteproc APIs.
  */
-struct remoteproc
-{
-    /** Mutex lock */
-    metal_mutex_t lock;
+struct remoteproc {
+	/** Mutex lock */
+	metal_mutex_t lock;
 
-    /** Pointer to the resource table */
-    void * rsc_table;
+	/** Pointer to the resource table */
+	void *rsc_table;
 
-    /** Length of the resource table */
-    size_t rsc_len;
+	/** Length of the resource table */
+	size_t rsc_len;
 
-    /** Metal I/O region of the resource table */
-    struct metal_io_region * rsc_io;
+	/** Metal I/O region of the resource table */
+	struct metal_io_region *rsc_io;
 
-    /** Remoteproc memories */
-    struct metal_list mems;
+	/** Remoteproc memories */
+	struct metal_list mems;
 
-    /** Remoteproc virtio devices */
-    struct metal_list vdevs;
+	/** Remoteproc virtio devices */
+	struct metal_list vdevs;
 
-    /** Bitmap for notify IDs for remoteproc subdevices */
-    unsigned long bitmap;
+	/** Bitmap for notify IDs for remoteproc subdevices */
+	unsigned long bitmap;
 
-    /** Remoteproc operations */
-    const struct remoteproc_ops * ops;
+	/** Remoteproc operations */
+	const struct remoteproc_ops *ops;
 
-    /** Boot address */
-    metal_phys_addr_t bootaddr;
+	/** Boot address */
+	metal_phys_addr_t bootaddr;
 
-    /** Executable loader */
-    const struct loader_ops * loader;
+	/** Executable loader */
+	const struct loader_ops *loader;
 
-    /** Remote processor state */
-    unsigned int state;
+	/** Remote processor state */
+	unsigned int state;
 
-    /** Private data */
-    void * priv;
+	/** Private data */
+	void *priv;
 };
 
 /**
@@ -453,284 +436,284 @@ struct remoteproc
  *
  * Remoteproc operations need to be implemented by each remoteproc driver
  */
-struct remoteproc_ops
-{
-    /** Initialize the remoteproc instance */
-    struct remoteproc * (* init)(struct remoteproc * rproc, const struct remoteproc_ops * ops, void * arg);
+struct remoteproc_ops {
+	/** Initialize the remoteproc instance */
+	struct remoteproc *(*init)(struct remoteproc *rproc,
+				   const struct remoteproc_ops *ops, void *arg);
 
-    /** Remove the remoteproc instance */
-    void (* remove)(struct remoteproc * rproc);
+	/** Remove the remoteproc instance */
+	void (*remove)(struct remoteproc *rproc);
 
-    /** Memory map the memory with physical address or destination address as input */
-    void * (* mmap)(struct remoteproc * rproc, metal_phys_addr_t * pa, metal_phys_addr_t * da, size_t size,
-                    unsigned int attribute, struct metal_io_region ** io);
+	/** Memory map the memory with physical address or destination address as input */
+	void *(*mmap)(struct remoteproc *rproc,
+		      metal_phys_addr_t *pa, metal_phys_addr_t *da,
+		      size_t size, unsigned int attribute,
+		      struct metal_io_region **io);
 
-    /** Handle the vendor specific resource */
-    int (* handle_rsc)(struct remoteproc * rproc, void * rsc, size_t len);
+	/** Handle the vendor specific resource */
+	int (*handle_rsc)(struct remoteproc *rproc, void *rsc, size_t len);
 
-    /** Configure the remoteproc to make it ready to load and run the executable */
-    int (* config)(struct remoteproc * rproc, void * data);
+	/** Configure the remoteproc to make it ready to load and run the executable */
+	int (*config)(struct remoteproc *rproc, void *data);
 
-    /** Kick the remoteproc to run the application */
-    int (* start)(struct remoteproc * rproc);
+	/** Kick the remoteproc to run the application */
+	int (*start)(struct remoteproc *rproc);
 
-    /**
-     * Stop the remoteproc from running the application, the resource such as
-     * memory may not be off
-     */
-    int (* stop)(struct remoteproc * rproc);
+	/**
+	 * Stop the remoteproc from running the application, the resource such as
+	 * memory may not be off
+	 */
+	int (*stop)(struct remoteproc *rproc);
 
-    /** Shutdown the remoteproc and release its resources */
-    int (* shutdown)(struct remoteproc * rproc);
+	/** Shutdown the remoteproc and release its resources */
+	int (*shutdown)(struct remoteproc *rproc);
 
-    /** Notify the remote */
-    int (* notify)(struct remoteproc * rproc, uint32_t id);
+	/** Notify the remote */
+	int (*notify)(struct remoteproc *rproc, uint32_t id);
 
-    /**
-     * @brief Get remoteproc memory I/O region by either name, virtual
-     * address, physical address or device address.
-     *
-     * @param rproc     Pointer to remoteproc instance
-     * @param name      Memory name
-     * @param pa        Physical address
-     * @param da        Device address
-     * @param va        Virtual address
-     * @param size      Memory size
-     * @param buf       Pointer to remoteproc_mem struct object to store result
-     *
-     * @return remoteproc memory pointed by buf if success, otherwise NULL
-     */
-    struct remoteproc_mem * (* get_mem)(struct remoteproc * rproc, const char * name, metal_phys_addr_t pa,
-                                        metal_phys_addr_t da, void * va, size_t size, struct remoteproc_mem * buf);
+	/**
+	 * @brief Get remoteproc memory I/O region by either name, virtual
+	 * address, physical address or device address.
+	 *
+	 * @param rproc		Pointer to remoteproc instance
+	 * @param name		Memory name
+	 * @param pa		Physical address
+	 * @param da		Device address
+	 * @param va		Virtual address
+	 * @param size		Memory size
+	 * @param buf		Pointer to remoteproc_mem struct object to store result
+	 *
+	 * @return remoteproc memory pointed by buf if success, otherwise NULL
+	 */
+	struct remoteproc_mem *(*get_mem)(struct remoteproc *rproc,
+					  const char *name,
+					  metal_phys_addr_t pa,
+					  metal_phys_addr_t da,
+					  void *va, size_t size,
+					  struct remoteproc_mem *buf);
 };
 
 /* Remoteproc error codes */
- #define RPROC_EBASE                      0
- #define RPROC_ENOMEM                     (RPROC_EBASE + 1)
- #define RPROC_EINVAL                     (RPROC_EBASE + 2)
- #define RPROC_ENODEV                     (RPROC_EBASE + 3)
- #define RPROC_EAGAIN                     (RPROC_EBASE + 4)
- #define RPROC_ERR_RSC_TAB_TRUNC          (RPROC_EBASE + 5)
- #define RPROC_ERR_RSC_TAB_VER            (RPROC_EBASE + 6)
- #define RPROC_ERR_RSC_TAB_RSVD           (RPROC_EBASE + 7)
- #define RPROC_ERR_RSC_TAB_VDEV_NRINGS    (RPROC_EBASE + 9)
- #define RPROC_ERR_RSC_TAB_NP             (RPROC_EBASE + 10)
- #define RPROC_ERR_RSC_TAB_NS             (RPROC_EBASE + 11)
- #define RPROC_ERR_LOADER_STATE           (RPROC_EBASE + 12)
- #define RPROC_EMAX                       (RPROC_EBASE + 16)
- #define RPROC_EPTR                       (void *) (-1)
- #define RPROC_EOF                        (void *) (-1)
+#define RPROC_EBASE	0
+#define RPROC_ENOMEM	(RPROC_EBASE + 1)
+#define RPROC_EINVAL	(RPROC_EBASE + 2)
+#define RPROC_ENODEV	(RPROC_EBASE + 3)
+#define RPROC_EAGAIN	(RPROC_EBASE + 4)
+#define RPROC_ERR_RSC_TAB_TRUNC (RPROC_EBASE + 5)
+#define RPROC_ERR_RSC_TAB_VER   (RPROC_EBASE + 6)
+#define RPROC_ERR_RSC_TAB_RSVD  (RPROC_EBASE + 7)
+#define RPROC_ERR_RSC_TAB_VDEV_NRINGS (RPROC_EBASE + 9)
+#define RPROC_ERR_RSC_TAB_NP          (RPROC_EBASE + 10)
+#define RPROC_ERR_RSC_TAB_NS          (RPROC_EBASE + 11)
+#define RPROC_ERR_LOADER_STATE (RPROC_EBASE + 12)
+#define RPROC_EMAX	(RPROC_EBASE + 16)
+#define RPROC_EPTR	(void *)(-1)
+#define RPROC_EOF	(void *)(-1)
 
-static inline long RPROC_PTR_ERR (const void * ptr)
+static inline long RPROC_PTR_ERR(const void *ptr)
 {
-    return (long) ptr;
+	return (long)ptr;
 }
 
-static inline int RPROC_IS_ERR (const void * ptr)
+static inline int RPROC_IS_ERR(const void *ptr)
 {
-    if ((unsigned long) ptr >= (unsigned long) (-RPROC_EMAX))
-    {
-        return 1;
-    }
-    else
-    {
-        return 0;
-    }
+	if ((unsigned long)ptr >= (unsigned long)(-RPROC_EMAX))
+		return 1;
+	else
+		return 0;
 }
 
-static inline void * RPROC_ERR_PTR (long error)
+static inline void *RPROC_ERR_PTR(long error)
 {
-    return (void *) error;
+	return (void *)error;
 }
 
 /**
  * @brief Remote processor states
  */
-enum remoteproc_state
-{
-    /** Remote is offline */
-    RPROC_OFFLINE = 0,
-
-    /** Remote is configured */
-    RPROC_CONFIGURED = 1,
-
-    /** Remote is ready to start */
-    RPROC_READY = 2,
-
-    /** Remote is up and running */
-    RPROC_RUNNING = 3,
-
-    /** Remote is suspended */
-    RPROC_SUSPENDED = 4,
-
-    /** Remote is has error; need to recover */
-    RPROC_ERROR = 5,
-
-    /** Remote is stopped */
-    RPROC_STOPPED = 6,
-
-    /** Just keep this one at the end */
-    RPROC_LAST = 7,
+enum remoteproc_state {
+	/** Remote is offline */
+	RPROC_OFFLINE		= 0,
+	/** Remote is configured */
+	RPROC_CONFIGURED	= 1,
+	/** Remote is ready to start */
+	RPROC_READY		= 2,
+	/** Remote is up and running */
+	RPROC_RUNNING		= 3,
+	/** Remote is suspended */
+	RPROC_SUSPENDED		= 4,
+	/** Remote is has error; need to recover */
+	RPROC_ERROR		= 5,
+	/** Remote is stopped */
+	RPROC_STOPPED		= 6,
+	/** Just keep this one at the end */
+	RPROC_LAST		= 7,
 };
 
 /**
  * @brief Initializes remoteproc resource.
  *
- * @param rproc Pointer to remoteproc instance
- * @param ops   Pointer to remoteproc operations
- * @param priv  Pointer to private data
+ * @param rproc	Pointer to remoteproc instance
+ * @param ops	Pointer to remoteproc operations
+ * @param priv	Pointer to private data
  *
  * @return Created remoteproc pointer
  */
-struct remoteproc * remoteproc_init(struct remoteproc * rproc, const struct remoteproc_ops * ops, void * priv);
+struct remoteproc *remoteproc_init(struct remoteproc *rproc,
+				   const struct remoteproc_ops *ops,
+				   void *priv);
 
 /**
  * @brief Remove remoteproc resource
  *
- * @param rproc Pointer to remoteproc instance
+ * @param rproc	Pointer to remoteproc instance
  *
  * @return 0 for success, negative value for failure
  */
-int remoteproc_remove(struct remoteproc * rproc);
+int remoteproc_remove(struct remoteproc *rproc);
 
 /**
  * @brief Initialize remoteproc memory
  *
- * @param mem   Pointer to remoteproc memory
- * @param name  Memory name
- * @param pa    Physical address
- * @param da    Device address
- * @param size  Memory size
- * @param io    Pointer to the I/O region
+ * @param mem	Pointer to remoteproc memory
+ * @param name	Memory name (max string size \ref RPROC_MAX_NAME_LEN)
+ * @param pa	Physical address
+ * @param da	Device address
+ * @param size	Memory size
+ * @param io	Pointer to the I/O region
  */
-void remoteproc_init_mem(struct remoteproc_mem  * mem,
-                         const char             * name,
-                         metal_phys_addr_t        pa,
-                         metal_phys_addr_t        da,
-                         size_t                   size,
-                         struct metal_io_region * io);
+void remoteproc_init_mem(struct remoteproc_mem *mem, const char *name,
+			 metal_phys_addr_t pa, metal_phys_addr_t da,
+			 size_t size, struct metal_io_region *io);
 
 /**
  * @brief Add remoteproc memory
  *
- * @param rproc Pointer to remoteproc
- * @param mem   Pointer to remoteproc memory
+ * @param rproc	Pointer to remoteproc
+ * @param mem	Pointer to remoteproc memory
  */
-void remoteproc_add_mem(struct remoteproc * rproc, struct remoteproc_mem * mem);
+void remoteproc_add_mem(struct remoteproc *rproc, struct remoteproc_mem *mem);
 
 /**
  * @brief Get remoteproc memory I/O region with name
  *
- * @param rproc Pointer to the remote processor
- * @param name  Name of the shared memory
+ * @param rproc	Pointer to the remote processor
+ * @param name	Name of the shared memory
  *
  * @return Metal I/O region pointer, NULL for failure
  */
-struct metal_io_region * remoteproc_get_io_with_name(struct remoteproc * rproc, const char * name);
+struct metal_io_region *
+remoteproc_get_io_with_name(struct remoteproc *rproc,
+			    const char *name);
 
 /**
  * @brief Get remoteproc memory I/O region with physical address
  *
- * @param rproc Pointer to the remote processor
- * @param pa    Physical address
+ * @param rproc	Pointer to the remote processor
+ * @param pa	Physical address
  *
  * @return Metal I/O region pointer, NULL for failure
  */
-struct metal_io_region * remoteproc_get_io_with_pa(struct remoteproc * rproc, metal_phys_addr_t pa);
+struct metal_io_region *
+remoteproc_get_io_with_pa(struct remoteproc *rproc,
+			  metal_phys_addr_t pa);
 
 /**
  * @brief Get remoteproc memory I/O region with device address
  *
- * @param rproc     Pointer to the remote processor
- * @param da        Device address
- * @param offset    I/O region offset of the device address
+ * @param rproc		Pointer to the remote processor
+ * @param da		Device address
+ * @param offset	I/O region offset of the device address
  *
  * @return Metal I/O region pointer, NULL for failure
  */
-struct metal_io_region * remoteproc_get_io_with_da(struct remoteproc * rproc,
-                                                   metal_phys_addr_t   da,
-                                                   unsigned long     * offset);
+struct metal_io_region *
+remoteproc_get_io_with_da(struct remoteproc *rproc,
+			  metal_phys_addr_t da,
+			  unsigned long *offset);
 
 /**
  * @brief Get remoteproc memory I/O region with virtual address
  *
- * @param rproc Pointer to the remote processor
- * @param va    Virtual address
+ * @param rproc	Pointer to the remote processor
+ * @param va	Virtual address
  *
  * @return Metal I/O region pointer, NULL for failure
  */
-struct metal_io_region * remoteproc_get_io_with_va(struct remoteproc * rproc, void * va);
+struct metal_io_region *
+remoteproc_get_io_with_va(struct remoteproc *rproc,
+			  void *va);
 
 /**
  * @brief Remoteproc mmap memory
  *
- * @param rproc     Pointer to the remote processor
- * @param pa        Physical address pointer
- * @param da        Device address pointer
- * @param size      Size of the memory
- * @param attribute Memory attribute
- * @param io        Pointer to the I/O region
+ * @param rproc		Pointer to the remote processor
+ * @param pa		Physical address pointer
+ * @param da		Device address pointer
+ * @param size		Size of the memory
+ * @param attribute	Memory attribute
+ * @param io		Pointer to the I/O region
  *
  * @return Pointer to the memory
  */
-void * remoteproc_mmap(struct remoteproc       * rproc,
-                       metal_phys_addr_t       * pa,
-                       metal_phys_addr_t       * da,
-                       size_t                    size,
-                       unsigned int              attribute,
-                       struct metal_io_region ** io);
+void *remoteproc_mmap(struct remoteproc *rproc,
+		      metal_phys_addr_t *pa, metal_phys_addr_t *da,
+		      size_t size, unsigned int attribute,
+		      struct metal_io_region **io);
 
 /**
  * @brief Parse and set resource table of remoteproc
  *
- * @param rproc     Pointer to remoteproc instance
- * @param rsc_table Pointer to resource table
- * @param rsc_size  Resource table size
+ * @param rproc		Pointer to remoteproc instance
+ * @param rsc_table	Pointer to resource table
+ * @param rsc_size	Resource table size
  *
  * @return 0 for success and negative value for errors
  */
-int remoteproc_set_rsc_table(struct remoteproc * rproc, struct resource_table * rsc_table, size_t rsc_size);
+int remoteproc_set_rsc_table(struct remoteproc *rproc,
+			     struct resource_table *rsc_table,
+			     size_t rsc_size);
 
 /**
  * @brief This function configures the remote processor to get it
  * ready to load and run executable.
  *
- * @param rproc Pointer to remoteproc instance to start
- * @param data  Configuration data
+ * @param rproc	Pointer to remoteproc instance to start
+ * @param data	Configuration data
  *
  * @return 0 for success and negative value for errors
  */
-int remoteproc_config(struct remoteproc * rproc, void * data);
+int remoteproc_config(struct remoteproc *rproc, void *data);
 
 /**
  * @brief This function starts the remote processor.
  * It assumes the firmware is already loaded.
  *
- * @param rproc Pointer to remoteproc instance to start
+ * @param rproc	Pointer to remoteproc instance to start
  *
  * @return 0 for success and negative value for errors
  */
-int remoteproc_start(struct remoteproc * rproc);
+int remoteproc_start(struct remoteproc *rproc);
 
 /**
  * @brief This function stops the remote processor but it
  * will not release its resource.
  *
- * @param rproc Pointer to remoteproc instance
+ * @param rproc	Pointer to remoteproc instance
  *
  * @return 0 for success and negative value for errors
  */
-int remoteproc_stop(struct remoteproc * rproc);
+int remoteproc_stop(struct remoteproc *rproc);
 
 /**
  * @brief This function shuts down the remote processor and
  * releases its resources.
  *
- * @param rproc Pointer to remoteproc instance
+ * @param rproc	Pointer to remoteproc instance
  *
  * @return 0 for success and negative value for errors
  */
-int remoteproc_shutdown(struct remoteproc * rproc);
+int remoteproc_shutdown(struct remoteproc *rproc);
 
 /**
  * @brief Loads the executable
@@ -739,20 +722,18 @@ int remoteproc_shutdown(struct remoteproc * rproc);
  * to get data from the executable file and how to load data to the target
  * memory.
  *
- * @param rproc     Pointer to the remoteproc instance
- * @param path      Optional path to the image file
- * @param store     Pointer to user defined image store argument
- * @param store_ops Pointer to image store operations
- * @param img_info  Pointer to memory which stores image information used
- *              by remoteproc loader
+ * @param rproc		Pointer to the remoteproc instance
+ * @param path		Optional path to the image file
+ * @param store		Pointer to user defined image store argument
+ * @param store_ops	Pointer to image store operations
+ * @param img_info	Pointer to memory which stores image information used
+ *			by remoteproc loader
  *
  * @return 0 for success and negative value for failure
  */
-int remoteproc_load(struct remoteproc            * rproc,
-                    const char                   * path,
-                    void                         * store,
-                    const struct image_store_ops * store_ops,
-                    void                        ** img_info);
+int remoteproc_load(struct remoteproc *rproc, const char *path,
+		    void *store, const struct image_store_ops *store_ops,
+		    void **img_info);
 
 /**
  * @brief Loads the executable
@@ -774,96 +755,94 @@ int remoteproc_load(struct remoteproc            * rproc,
  * this function will parse the resource table after it loads the binary
  * to target memory.
  *
- * @param rproc     Pointer to the remoteproc instance
- * @param img_data  Pointer to image data for remoteproc loader to parse
- * @param offset    Image data offset to the beginning of the image file
- * @param len       Image data length
- * @param img_info  Pointer to memory which stores image information used
- *              by remoteproc loader
- * @param pa        Pointer to the target memory physical address. If the
- *          next expected data doesn't need to load to the target
- *          memory, the function will set it to ANY.
- * @param io        Pointer to the io region. If the next expected data
- *          doesn't need to load to the target memory, the function
- *          will set it to NULL.
- * @param noffset   Pointer to the next image data offset to the beginning
- *          of the image file needs to load to local or to the
- *          target memory.
- * @param nlen      Pointer to the next image data length needs to load to
- *          local or to the target memory.
- * @param nmlen     Pointer to the memory size. It is only used when the
- *          next expected data is going to be loaded to the target
- *          memory. E.g. in ELF, it is possible that loadable
- *          segment in memory is larger that the segment data in
- *          the ELF file. In this case, application will need to
- *          pad the rest of the memory with padding.
- * @param padding   Pointer to the padding value. It is only used when the
- *          next expected data is going to be loaded to the target
- *          memory and the target memory size is larger than the
- *          segment data in the executable file.
+ * @param rproc		Pointer to the remoteproc instance
+ * @param img_data	Pointer to image data for remoteproc loader to parse
+ * @param offset	Image data offset to the beginning of the image file
+ * @param len		Image data length
+ * @param img_info	Pointer to memory which stores image information used
+ *			by remoteproc loader
+ * @param pa		Pointer to the target memory physical address. If the
+ *			next expected data doesn't need to load to the target
+ *			memory, the function will set it to ANY.
+ * @param io		Pointer to the io region. If the next expected data
+ *			doesn't need to load to the target memory, the function
+ *			will set it to NULL.
+ * @param noffset	Pointer to the next image data offset to the beginning
+ *			of the image file needs to load to local or to the
+ *			target memory.
+ * @param nlen		Pointer to the next image data length needs to load to
+ *			local or to the target memory.
+ * @param nmlen		Pointer to the memory size. It is only used when the
+ *			next expected data is going to be loaded to the target
+ *			memory. E.g. in ELF, it is possible that loadable
+ *			segment in memory is larger that the segment data in
+ *			the ELF file. In this case, application will need to
+ *			pad the rest of the memory with padding.
+ * @param padding	Pointer to the padding value. It is only used when the
+ *			next expected data is going to be loaded to the target
+ *			memory and the target memory size is larger than the
+ *			segment data in the executable file.
  *
  * @return 0 for success and negative value for failure
  */
-int remoteproc_load_noblock(struct remoteproc       * rproc,
-                            const void              * img_data,
-                            size_t                    offset,
-                            size_t                    len,
-                            void                   ** img_info,
-                            metal_phys_addr_t       * pa,
-                            struct metal_io_region ** io,
-                            size_t                  * noffset,
-                            size_t                  * nlen,
-                            size_t                  * nmlen,
-                            unsigned char           * padding);
+int remoteproc_load_noblock(struct remoteproc *rproc,
+			    const void *img_data, size_t offset, size_t len,
+			    void **img_info,
+			    metal_phys_addr_t *pa, struct metal_io_region **io,
+			    size_t *noffset, size_t *nlen,
+			    size_t *nmlen, unsigned char *padding);
 
 /**
  * @brief Allocate notifyid for resource
  *
- * @param rproc Pointer to the remoteproc instance
- * @param start Start of the id range
- * @param end   End of the id range
+ * @param rproc	Pointer to the remoteproc instance
+ * @param start	Start of the id range
+ * @param end	End of the id range
  *
  * @return Allocated notify id
  */
-unsigned int remoteproc_allocate_id(struct remoteproc * rproc, unsigned int start, unsigned int end);
+unsigned int remoteproc_allocate_id(struct remoteproc *rproc,
+				    unsigned int start,
+				    unsigned int end);
 
 /**
  * @brief Create virtio device, it returns pointer to the created virtio
  * device.
  *
- * @param rproc     Pointer to the remoteproc instance
- * @param vdev_id   virtio device ID
- * @param role      virtio device role
- * @param rst_cb    virtio device reset callback
+ * @param rproc		Pointer to the remoteproc instance
+ * @param vdev_id	virtio device ID
+ * @param role		virtio device role
+ * @param rst_cb	virtio device reset callback
  *
  * @return Pointer to the created virtio device, NULL for failure.
  */
-struct virtio_device * remoteproc_create_virtio(struct remoteproc * rproc,
-                                                int                 vdev_id,
-                                                unsigned int        role,
-                                                void (            * rst_cb)(struct virtio_device * vdev));
+struct virtio_device *
+remoteproc_create_virtio(struct remoteproc *rproc,
+			 int vdev_id, unsigned int role,
+			 void (*rst_cb)(struct virtio_device *vdev));
 
 /**
  * @brief Remove virtio device
  *
- * @param rproc Pointer to the remoteproc instance
- * @param vdev  Pointer to the virtio device
+ * @param rproc	Pointer to the remoteproc instance
+ * @param vdev	Pointer to the virtio device
  */
-void remoteproc_remove_virtio(struct remoteproc * rproc, struct virtio_device * vdev);
+void remoteproc_remove_virtio(struct remoteproc *rproc,
+			      struct virtio_device *vdev);
 
 /**
  * @brief remoteproc is got notified, it will check its subdevices
  * for the notification
  *
- * @param rproc     Pointer to the remoteproc instance
- * @param notifyid  Notification id
+ * @param rproc		Pointer to the remoteproc instance
+ * @param notifyid	Notification id
  *
  * @return 0 for succeed, negative value for failure
  */
-int remoteproc_get_notification(struct remoteproc * rproc, uint32_t notifyid);
-
- #if defined __cplusplus
+int remoteproc_get_notification(struct remoteproc *rproc,
+				uint32_t notifyid);
+#if defined __cplusplus
 }
- #endif
+#endif
 
-#endif                                 /* REMOTEPROC_H_ */
+#endif /* REMOTEPROC_H_ */

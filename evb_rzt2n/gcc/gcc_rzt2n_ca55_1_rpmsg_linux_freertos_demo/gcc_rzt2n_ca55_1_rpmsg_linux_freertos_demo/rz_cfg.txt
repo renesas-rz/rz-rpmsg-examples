@@ -520,7 +520,7 @@ FSP Configuration
     CPU MMU: Region: Region 40: Name: DDR
     CPU MMU: Region: Region 40: Virtual address: 0x200000000
     CPU MMU: Region: Region 40: Physical address: 0x200000000
-    CPU MMU: Region: Region 40: Size: 0x100000000
+    CPU MMU: Region: Region 40: Size: 0x080000000
     CPU MMU: Region: Region 40: Unprivileged Execute Never(UXN): Execute Enable
     CPU MMU: Region: Region 40: Privileged Execute Never(PXN) : Execute Enable
     CPU MMU: Region: Region 40: Sharebility: Non-shareable
@@ -1795,6 +1795,10 @@ FSP Configuration
     
   Module "FreeRTOS Port (rm_freertos_port)"
   Module "OpenAMP(generic)"
+    Virtio Driver: Enabled
+    Virtio Device: Enabled
+    Virtqueue RX Empty Notify: Disabled
+    
   Module "Inter-CPU IRQ (r_icu_inter_cpu_irq)"
     Parameter Checking: Enabled
     Nested Interrupt (Multiplex Interrupt): Disabled
@@ -1860,7 +1864,6 @@ FSP Configuration
     Optional Functions: uxTaskPriorityGet() Function: Enabled
     Optional Functions: vTaskDelete() Function: Enabled
     Optional Functions: vTaskSuspend() Function: Enabled
-    Optional Functions: xResumeFromISR() Function: Enabled
     Optional Functions: vTaskDelayUntil() Function: Enabled
     Optional Functions: vTaskDelay() Function: Enabled
     Optional Functions: xTaskGetSchedulerState() Function: Enabled
@@ -1868,7 +1871,6 @@ FSP Configuration
     Optional Functions: uxTaskGetStackHighWaterMark() Function: Disabled
     Optional Functions: xTaskGetIdleTaskHandle() Function: Disabled
     Optional Functions: eTaskGetState() Function: Disabled
-    Optional Functions: xEventGroupSetBitFromISR() Function: Enabled
     Optional Functions: xTimerPendFunctionCall() Function: Disabled
     Optional Functions: xTaskAbortDelay() Function: Disabled
     Optional Functions: xTaskGetHandle() Function: Disabled
@@ -1958,7 +1960,7 @@ FSP Configuration
     Instance "g_uart0 UART (r_sci_uart, r_scie_uart)"
       General: Name: g_uart0
       General: Unit: SCI
-      General: Channel: 5
+      General: Channel: 0
       General: Data Bits: 8bits
       General: Parity: None
       General: Stop Bits: 1bit
@@ -1966,8 +1968,8 @@ FSP Configuration
       Baud: Baud Rate Modulation: Disabled
       Baud: Max Error (%): 5
       Baud: Synchronizer Bypass: Bypassed (The operating clock is same as PCLKM)
-      Flow Controls: CTS/RTS Selection: Hardware RTS
-      Flow Controls: Software RTS Pin: Disabled
+      Flow Control: CTS/RTS Selection: Hardware RTS
+      Flow Control: Software RTS Pin: Disabled
       Extra: Clock Source: Internal Clock
       Extra: Start bit detection: Falling Edge
       Extra: Noise Filter: Disable
@@ -1976,6 +1978,7 @@ FSP Configuration
       Extra: RS-485: DE Pin Polarity: Active High
       Extra: RS-485: DE Pin Assertion Time: 1
       Extra: RS-485: DE Pin Negation Time: 1
+      Extra: TXI/TEI Synchronization Delay Cycles: 0
       Interrupts: Callback: uart_callback
       Interrupts: Receive Interrupt Priority: Priority 12
       Interrupts: Transmit Data Empty Interrupt Priority: Priority 12

@@ -9,7 +9,7 @@
     <option key="#DeviceCommand#" value="R9A07G076M48_CR52_0"/>
     <option key="#RTOS#" value="rtos.awsfreertos"/>
     <option key="#pinconfiguration#" value="R9A07G076M48GBG.pincfg"/>
-    <option key="#FSPVersion#" value="4.2.0"/>
+    <option key="#FSPVersion#" value="4.3.0"/>
     <option key="#ConfigurationFragments#" value="Renesas##BSP##Board##rzt2n_evb##ram_execution"/>
     <option key="#SELECTED_TOOLCHAIN#" value="iar.arm.toolchain"/>
     <option key="#ToolchainVersion#" value=""/>
@@ -303,7 +303,7 @@
     </config>
     <config id="config.bsp.rzt2n.fsp">
       <property id="config.bsp.fsp.mcu.sci_uart.ctspen_channels" value="0x03F"/>
-      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16000000"/>
+      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16666666"/>
       <property id="config.bsp.fsp.mcu.sci_spi.max_bitrate" value="37500000"/>
       <property id="config.bsp.fsp.mcu.spi.max_bitrate" value="50000000"/>
       <property id="config.bsp.fsp.mcu.iic_master.rate.rate_fastplus" value="0"/>
@@ -315,7 +315,7 @@
     </config>
     <config id="config.bsp.rzt2n.fsp">
       <property id="config.bsp.fsp.mcu.sci_uart.ctspen_channels" value="0x03F"/>
-      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16000000"/>
+      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16666666"/>
       <property id="config.bsp.fsp.mcu.sci_spi.max_bitrate" value="37500000"/>
       <property id="config.bsp.fsp.mcu.spi.max_bitrate" value="50000000"/>
       <property id="config.bsp.fsp.mcu.iic_master.rate.rate_fastplus" value="0"/>
@@ -327,7 +327,7 @@
     </config>
     <config id="config.bsp.rzt2n.fsp">
       <property id="config.bsp.fsp.mcu.sci_uart.ctspen_channels" value="0x03F"/>
-      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16000000"/>
+      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16666666"/>
       <property id="config.bsp.fsp.mcu.sci_spi.max_bitrate" value="37500000"/>
       <property id="config.bsp.fsp.mcu.spi.max_bitrate" value="50000000"/>
       <property id="config.bsp.fsp.mcu.iic_master.rate.rate_fastplus" value="0"/>
@@ -339,7 +339,7 @@
     </config>
     <config id="config.bsp.rzt2n.fsp">
       <property id="config.bsp.fsp.mcu.sci_uart.ctspen_channels" value="0x03F"/>
-      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16000000"/>
+      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16666666"/>
       <property id="config.bsp.fsp.mcu.sci_spi.max_bitrate" value="37500000"/>
       <property id="config.bsp.fsp.mcu.spi.max_bitrate" value="50000000"/>
       <property id="config.bsp.fsp.mcu.iic_master.rate.rate_fastplus" value="0"/>
@@ -362,189 +362,70 @@
       <property id="config.bsp.rztfamily" value="config.bsp.rztfamily.true"/>
     </config>
   </raBspConfiguration>
-  <raClockConfiguration>
-    <node id="board.clock.main.freq" option="board.clock.main.freq.25m"/>
-    <node id="board.clock.pclkrtc.display" option="board.clock.pclkrtc.display.value"/>
-    <node id="board.clock.pll0" option="board.clock.pll0.standby"/>
-    <node id="board.clock.pll0.display" option="board.clock.pll0.display.value"/>
-    <node id="board.clock.clma0.enable" option="board.clock.clma0.enable.enabled"/>
-    <node id="board.clock.clma0.error" option="board.clock.clma0.error.not_mask"/>
-    <node id="board.clock.ca55c0clk.freq" option="board.clock.ca55c0clk.freq.600m"/>
-    <node id="board.clock.ca55c1clk.freq" option="board.clock.ca55c1clk.freq.600m"/>
-    <node id="board.clock.pll0ssc.enable" option="board.clock.pll0ssc.enable.disabled"/>
-    <node id="board.clock.pll0ssc.mfr" option="board.clock.pll0ssc.mfr.111_7k"/>
-    <node id="board.clock.pll0ssc.mrr" option="board.clock.pll0ssc.mrr.1"/>
-    <node id="board.clock.pll0ssc.mmr.display" option="board.clock.pll0ssc.mmr.display.value"/>
-    <node id="board.clock.pll1.display" option="board.clock.pll1.display.value"/>
-    <node id="board.clock.clma1.enable" option="board.clock.clma1.enable.enabled"/>
-    <node id="board.clock.clma1.error" option="board.clock.clma1.error.not_mask"/>
-    <node id="board.clock.cpu0clk.freq" option="board.clock.cpu0clk.freq.400m"/>
-    <node id="board.clock.cpu1clk.freq" option="board.clock.cpu1clk.freq.400m"/>
-    <node id="board.clock.pclkah.display" option="board.clock.pclkah.display.value"/>
-    <node id="board.clock.pclkam.display" option="board.clock.pclkam.display.value"/>
-    <node id="board.clock.pclkal.display" option="board.clock.pclkal.display.value"/>
-    <node id="board.clock.pclkdmifn.sel" option="board.clock.pclkdmifn.freq"/>
-    <node id="board.clock.pclkshostif.display" option="board.clock.pclkshostif.display.value"/>
-    <node id="board.clock.pclkendat22.display" option="board.clock.pclkendat22.display.value"/>
-    <node id="board.clock.pclkendat3.display" option="board.clock.pclkendat22.display.value"/>
-    <node id="board.clock.pclkbiss.display" option="board.clock.pclkbiss.display.value"/>
-    <node id="board.clock.pclkafmt.display" option="board.clock.pclkafmt.display.value"/>
-    <node id="board.clock.pclkadc.display" option="board.clock.pclkadc.display.value"/>
-    <node id="board.clock.xspi.clk0.freq" option="board.clock.xspi.clk0.freq.12m"/>
-    <node id="board.clock.xspi.clk1.freq" option="board.clock.xspi.clk1.freq.12m"/>
-    <node id="board.clock.nf_clk.freq" option="board.clock.nf_clk.freq.400m"/>
-    <node id="board.clock.pclkenco.display" option="board.clock.pclkenco.sel.120"/>
-    <node id="board.clock.pclkgptl.display" option="board.clock.pclkgptl.display.value"/>
-    <node id="board.clock.pclkh.display" option="board.clock.pclkh.display.value"/>
-    <node id="board.clock.ckio.div" option="board.clock.ckio.div.4"/>
-    <node id="board.clock.ckio.display" option="board.clock.ckio.display.value"/>
-    <node id="board.clock.pclkm.display" option="board.clock.pclkm.display.value"/>
-    <node id="board.clock.pclkcan.freq" option="board.clock.pclkcan.freq.40"/>
-    <node id="board.clock.pclkl.display" option="board.clock.pclkl.display.value"/>
-    <node id="board.clock.sdhi0clk.sel" option="board.clock.sdhi0clk.sel.pll1"/>
-    <node id="board.clock.sdhi0_clkhs.display" option="board.clock.sdhi0_clkhs.display.value"/>
-    <node id="board.clock.sdhi0_imclk.display" option="board.clock.sdhi0_imclk.display.value"/>
-    <node id="board.clock.sdhi1clk.sel" option="board.clock.sdhi1clk.sel.pll1"/>
-    <node id="board.clock.sdhi1_clkhs.display" option="board.clock.sdhi1_clkhs.display.value"/>
-    <node id="board.clock.sdhi1_imclk.display" option="board.clock.sdhi1_imclk.display.value"/>
-    <node id="board.clock.pll4.display" option="board.clock.pll4.display.value"/>
-    <node id="board.clock.clma4.enable" option="board.clock.clma4.enable.enabled"/>
-    <node id="board.clock.clma4.error" option="board.clock.clma4.error.not_mask"/>
-    <node id="board.clock.sci0asyncclk.sel" option="board.clock.sci0asyncclk.sel.32"/>
-    <node id="board.clock.sci1asyncclk.sel" option="board.clock.sci1asyncclk.sel.32"/>
-    <node id="board.clock.sci2asyncclk.sel" option="board.clock.sci2asyncclk.sel.32"/>
-    <node id="board.clock.sci3asyncclk.sel" option="board.clock.sci3asyncclk.sel.32"/>
-    <node id="board.clock.sci4asyncclk.sel" option="board.clock.sci4asyncclk.sel.32"/>
-    <node id="board.clock.sci5asyncclk.sel" option="board.clock.sci5asyncclk.sel.32"/>
-    <node id="board.clock.spi0asyncclk.sel" option="board.clock.spi0asyncclk.sel.32"/>
-    <node id="board.clock.spi1asyncclk.sel" option="board.clock.spi1asyncclk.sel.32"/>
-    <node id="board.clock.spi2asyncclk.sel" option="board.clock.spi2asyncclk.sel.32"/>
-    <node id="board.clock.spi3asyncclk.sel" option="board.clock.spi3asyncclk.sel.32"/>
-    <node id="board.clock.scie0asyncclk.sel" option="board.clock.scie0asyncclk.sel.32"/>
-    <node id="board.clock.scie1asyncclk.sel" option="board.clock.scie1asyncclk.sel.32"/>
-    <node id="board.clock.scie2asyncclk.sel" option="board.clock.scie2asyncclk.sel.32"/>
-    <node id="board.clock.scie3asyncclk.sel" option="board.clock.scie3asyncclk.sel.32"/>
-    <node id="board.clock.scie4asyncclk.sel" option="board.clock.scie4asyncclk.sel.32"/>
-    <node id="board.clock.scie5asyncclk.sel" option="board.clock.scie5asyncclk.sel.32"/>
-    <node id="board.clock.scie6asyncclk.sel" option="board.clock.scie6asyncclk.sel.32"/>
-    <node id="board.clock.scie7asyncclk.sel" option="board.clock.scie7asyncclk.sel.32"/>
-    <node id="board.clock.scie8asyncclk.sel" option="board.clock.scie8asyncclk.sel.na"/>
-    <node id="board.clock.scie9asyncclk.sel" option="board.clock.scie9asyncclk.sel.na"/>
-    <node id="board.clock.scie10asyncclk.sel" option="board.clock.scie10asyncclk.sel.na"/>
-    <node id="board.clock.scie11asyncclk.sel" option="board.clock.scie11asyncclk.sel.na"/>
-    <node id="board.clock.pclkhdsl.display" option="board.clock.pclkhdsl.display.value"/>
-    <node id="board.clock.usbclk.display" option="board.clock.usbclk.display.value"/>
-    <node id="board.clock.pll2" option="board.clock.pll2.standby"/>
-    <node id="board.clock.pll2.display" option="board.clock.pll2.display.value"/>
-    <node id="board.clock.pll2ssc.enable" option="board.clock.pll2ssc.enable.disabled"/>
-    <node id="board.clock.pll2ssc.mfr" option="board.clock.pll2ssc.mfr.111_7k"/>
-    <node id="board.clock.pll2ssc.mrr" option="board.clock.pll2ssc.mrr.1"/>
-    <node id="board.clock.pll2ssc.mmr.display" option="board.clock.pll2ssc.mmr.display.value"/>
-    <node id="board.clock.clma2.enable" option="board.clock.clma2.enable.enabled"/>
-    <node id="board.clock.clma2.error" option="board.clock.clma2.error.not_mask"/>
-    <node id="board.clock.ddr_clk.div" option="board.clock.ddr_clk.div.2"/>
-    <node id="board.clock.ddr_clk" option="board.clock.ddr_clk.display.value"/>
-    <node id="board.clock.hddr_clk.display" option="board.clock.hddr_clk.display.value"/>
-    <node id="board.clock.pll3.display" option="board.clock.pll3.display.value"/>
-    <node id="board.clock.clma3.enable" option="board.clock.clma3.enable.enabled"/>
-    <node id="board.clock.clma3.error" option="board.clock.clma3.error.not_mask"/>
-    <node id="board.clock.ca55sclk.freq" option="board.clock.ca55sclk.freq.500m"/>
-    <node id="board.clock.etclka.display" option="board.clock.etclka.display.value"/>
-    <node id="board.clock.etclkb.display" option="board.clock.etclkb.display.value"/>
-    <node id="board.clock.etclkc.display" option="board.clock.etclkc.display.value"/>
-    <node id="board.clock.etclkd.display" option="board.clock.etclkd.display.value"/>
-    <node id="board.clock.rmii_refclk.display" option="board.clock.rmii_refclk.display.value"/>
-    <node id="board.clock.etclke.display" option="board.clock.etclke.display.value"/>
-    <node id="board.clock.eth0refclk.source" option="board.clock.eth0refclk.source.pll3"/>
-    <node id="board.clock.eth1refclk.source" option="board.clock.eth1refclk.source.pll3"/>
-    <node id="board.clock.eth2refclk.source" option="board.clock.eth2refclk.source.pll3"/>
-    <node id="board.clock.eth3refclk.source" option="board.clock.eth3refclk.source.pll3"/>
-    <node id="board.clock.eth4refclk.source" option="board.clock.eth4refclk.source.pll3"/>
-    <node id="board.clock.clma6.enable" option="board.clock.clma6.enable.enabled"/>
-    <node id="board.clock.clma6.error" option="board.clock.clma6.error.not_mask"/>
-    <node id="board.clock.clma6.detect" option="board.clock.clma6.detect.pll"/>
-    <node id="board.clock.loco.enable" option="board.clock.loco.enable.enabled"/>
-    <node id="board.clock.loco.freq" option="board.clock.loco.freq.1m"/>
-    <node id="board.clock.clma5.enable" option="board.clock.clma5.enable.enabled"/>
-    <node id="board.clock.clma0.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma1.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma2.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma3.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma4.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma5.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma6.cmpl" mul="1" option="_edit"/>
-    <node id="board.clock.clma0.cmph" mul="1023" option="_edit"/>
-    <node id="board.clock.clma1.cmph" mul="1023" option="_edit"/>
-    <node id="board.clock.clma2.cmph" mul="1023" option="_edit"/>
-    <node id="board.clock.clma3.cmph" mul="1023" option="_edit"/>
-    <node id="board.clock.clma4.cmph" mul="1023" option="_edit"/>
-    <node id="board.clock.clma5.cmph" mul="1023" option="_edit"/>
-    <node id="board.clock.clma6.cmph" mul="1023" option="_edit"/>
-  </raClockConfiguration>
   <raComponentSelection>
-    <component apiversion="" class="Common" condition="" group="all" subgroup="fsp_common" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Common" condition="" group="all" subgroup="fsp_common" variant="" vendor="Renesas" version="4.3.0">
       <description>Board Support Package Common Files</description>
-      <originalPack>Renesas.RZ.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZ.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Common" condition="" group="rzt" subgroup="fsp_common" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Common" condition="" group="rzt" subgroup="fsp_common" variant="" vendor="Renesas" version="4.3.0">
       <description>Board Support Package Common Files</description>
-      <originalPack>Renesas.RZT.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Common" condition="" group="rzt" subgroup="config" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Common" condition="" group="rzt" subgroup="config" variant="" vendor="Renesas" version="4.3.0">
       <description>RZT Configuration Template File</description>
-      <originalPack>Renesas.RZT_config.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT_config.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="BSP" condition="" group="rzt" subgroup="Memory" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="BSP" condition="" group="rzt" subgroup="Memory" variant="" vendor="Renesas" version="4.3.0">
       <description>Memory Config Checking</description>
-      <originalPack>Renesas.RZT.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="HAL Drivers" condition="" group="rzt" subgroup="r_ioport" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="HAL Drivers" condition="" group="rzt" subgroup="r_ioport" variant="" vendor="Renesas" version="4.3.0">
       <description>I/O Port</description>
-      <originalPack>Renesas.RZT.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="RTOS" condition="" group="FreeRTOS" subgroup="all" variant="" vendor="AWS" version="11.1.0+fsp.4.2.0">
+    <component apiversion="" class="RTOS" condition="" group="FreeRTOS" subgroup="all" variant="" vendor="AWS" version="4.3.0">
       <description>FreeRTOS</description>
-      <originalPack>Amazon.FreeRTOS-Kernel.11.1.0+fsp.4.2.0.pack</originalPack>
+      <originalPack>Amazon.FreeRTOS-Kernel.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Middleware" condition="" group="rzt" subgroup="rm_freertos_port" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Middleware" condition="" group="rzt" subgroup="rm_freertos_port" variant="" vendor="Renesas" version="4.3.0">
       <description>FreeRTOS Port</description>
-      <originalPack>Renesas.RZT.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="CMSIS" condition="" group="CMSIS6" subgroup="CoreM" variant="" vendor="Arm" version="6.1.0+fsp.4.2.0">
+    <component apiversion="" class="CMSIS" condition="" group="CMSIS6" subgroup="CoreM" variant="" vendor="Arm" version="4.3.0">
       <description>Arm CMSIS Version 6 - Core</description>
-      <originalPack>Arm.CMSIS6.6.1.0+fsp.4.2.0.pack</originalPack>
+      <originalPack>Arm.CMSIS6.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="BSP" condition="" group="rzt2n" subgroup="device" variant="R9A07G076M48GBG" vendor="Renesas" version="4.2.0">
-      <description>Board support package for R9A07G076M48GBG</description>
-      <originalPack>Renesas.RZT_mcu_rzt2n.4.2.0.pack</originalPack>
-    </component>
-    <component apiversion="" class="BSP" condition="" group="rzt2n" subgroup="device" variant="" vendor="Renesas" version="4.2.0">
-      <description>Board support package for RZT2N</description>
-      <originalPack>Renesas.RZT_mcu_rzt2n.4.2.0.pack</originalPack>
-    </component>
-    <component apiversion="" class="BSP" condition="" group="rzt2n" subgroup="fsp" variant="" vendor="Renesas" version="4.2.0">
-      <description>Board support package for RZT2N - FSP Data</description>
-      <originalPack>Renesas.RZT_mcu_rzt2n.4.2.0.pack</originalPack>
-    </component>
-    <component apiversion="" class="BSP" condition="" group="Board" subgroup="rzt2n_evb" variant="ram_execution" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="BSP" condition="" group="Board" subgroup="rzt2n_evb" variant="ram_execution" vendor="Renesas" version="4.3.0">
       <description>RZT2N Evaluation Board Support Files (RAM execution without flash memory)</description>
-      <originalPack>Renesas.RZT_board_rzt2n_evb.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT_board_rzt2n_evb.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="library" condition="" group="OpenAMP-generic" subgroup="all" variant="" vendor="Linaro" version="4.2.0">
+    <component apiversion="" class="BSP" condition="" group="rzt2n" subgroup="device" variant="R9A07G076M48GBG" vendor="Renesas" version="4.3.0">
+      <description>Board support package for R9A07G076M48GBG</description>
+      <originalPack>Renesas.RZT_mcu_rzt2n.4.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="BSP" condition="" group="rzt2n" subgroup="device" variant="" vendor="Renesas" version="4.3.0">
+      <description>Board support package for RZT2N</description>
+      <originalPack>Renesas.RZT_mcu_rzt2n.4.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="BSP" condition="" group="rzt2n" subgroup="fsp" variant="" vendor="Renesas" version="4.3.0">
+      <description>Board support package for RZT2N - FSP Data</description>
+      <originalPack>Renesas.RZT_mcu_rzt2n.4.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="library" condition="" group="OpenAMP-generic" subgroup="all" variant="" vendor="Linaro" version="4.3.0">
       <description>Open Asymmetric Multi-Processing</description>
-      <originalPack>Linaro.OpenAMP-generic.4.2.0.pack</originalPack>
+      <originalPack>Linaro.OpenAMP-generic.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="HAL Drivers" condition="" group="rzt" subgroup="r_icu_inter_cpu_irq" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="HAL Drivers" condition="" group="rzt" subgroup="r_icu_inter_cpu_irq" variant="" vendor="Renesas" version="4.3.0">
       <description>Inter CPU IRQ</description>
-      <originalPack>Renesas.RZT.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="HAL Drivers" condition="" group="rzt" subgroup="r_sci_uart" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="HAL Drivers" condition="" group="rzt" subgroup="r_sci_uart" variant="" vendor="Renesas" version="4.3.0">
       <description>SCI UART</description>
-      <originalPack>Renesas.RZT.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZT.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Heaps" condition="" group="FreeRTOS" subgroup="heap_4" variant="" vendor="AWS" version="11.1.0+fsp.4.2.0">
+    <component apiversion="" class="Heaps" condition="" group="FreeRTOS" subgroup="heap_4" variant="" vendor="AWS" version="4.3.0">
       <description>FreeRTOS - Memory Management - Heap 4</description>
-      <originalPack>Amazon.FreeRTOS-Kernel.11.1.0+fsp.4.2.0.pack</originalPack>
+      <originalPack>Amazon.FreeRTOS-Kernel.4.3.0.pack</originalPack>
     </component>
   </raComponentSelection>
   <raElcConfiguration/>
@@ -611,20 +492,20 @@
     </module>
     <module id="module.bsp.rzt.memory_config.0"/>
     <module id="module.middleware.rzt.rm_freertos_port.0"/>
-    <module id="module.driver.openamp.generic.1992066939"/>
-    <module id="module.driver.rzt.icu_inter_cpu_irq_on_icu.457689663">
+    <module id="module.driver.openamp.generic.25146066"/>
+    <module id="module.driver.rzt.icu_inter_cpu_irq_on_icu.1825752332">
       <property id="module.driver.rzt.icu_inter_cpu_irq.name" value="g_icu_inter_cpu_irq0"/>
       <property id="module.driver.rzt.icu_inter_cpu_irq.channel" value="1"/>
       <property id="module.driver.rzt.icu_inter_cpu_irq.ipl" value="_disabled"/>
       <property id="module.driver.rzt.icu_inter_cpu_irq.p_callback" value="NULL"/>
     </module>
-    <module id="module.driver.rzt.icu_inter_cpu_irq_on_icu.1591813073">
+    <module id="module.driver.rzt.icu_inter_cpu_irq_on_icu.949303824">
       <property id="module.driver.rzt.icu_inter_cpu_irq.name" value="g_icu_inter_cpu_irq1"/>
       <property id="module.driver.rzt.icu_inter_cpu_irq.channel" value="0"/>
       <property id="module.driver.rzt.icu_inter_cpu_irq.ipl" value="board.icu.common.irq.priority30"/>
       <property id="module.driver.rzt.icu_inter_cpu_irq.p_callback" value="rzt2_callback"/>
     </module>
-    <module id="module.driver.rzt.uart_on_sci_uart.171030105">
+    <module id="module.driver.rzt.uart_on_sci_uart.1014538849">
       <property id="module.driver.rzt.uart.name" value="g_uart0"/>
       <property id="module.driver.rzt.uart.unit" value="module.driver.rzt.uart.unit.sci"/>
       <property id="module.driver.rzt.uart.channel" value="1"/>
@@ -645,24 +526,25 @@
       <property id="module.driver.rzt.uart.rs485.de_polarity" value="module.driver.rzt.uart.rs485.de_polarity.high"/>
       <property id="module.driver.rzt.uart.rs485.de_assertion_time" value="1"/>
       <property id="module.driver.rzt.uart.rs485.de_negation_time" value="1"/>
+      <property id="module.driver.rzt.uart.tei_synchronization_delay_cycles" value="0"/>
       <property id="module.driver.rzt.uart.callback" value="uart_callback"/>
       <property id="module.driver.rzt.uart.rxi_ipl" value="board.icu.common.irq.priority12"/>
       <property id="module.driver.rzt.uart.txi_ipl" value="board.icu.common.irq.priority12"/>
       <property id="module.driver.rzt.uart.tei_ipl" value="board.icu.common.irq.priority12"/>
       <property id="module.driver.rzt.uart.eri_ipl" value="board.icu.common.irq.priority12"/>
     </module>
-    <module id="module.freertos.heap.4.1057835068"/>
+    <module id="module.freertos.heap.4.1032118416"/>
     <context id="_hal.0">
       <stack module="module.driver.rzt.ioport_on_ioport.0"/>
       <stack module="module.middleware.rzt.rm_freertos_port.0"/>
       <stack module="module.bsp.rzt.memory_config.0"/>
-      <stack module="module.driver.openamp.generic.1992066939"/>
-      <stack module="module.driver.rzt.icu_inter_cpu_irq_on_icu.457689663"/>
-      <stack module="module.driver.rzt.icu_inter_cpu_irq_on_icu.1591813073"/>
-      <stack module="module.driver.rzt.uart_on_sci_uart.171030105"/>
-      <stack module="module.freertos.heap.4.1057835068"/>
+      <stack module="module.driver.openamp.generic.25146066"/>
+      <stack module="module.driver.rzt.icu_inter_cpu_irq_on_icu.1825752332"/>
+      <stack module="module.driver.rzt.icu_inter_cpu_irq_on_icu.949303824"/>
+      <stack module="module.driver.rzt.uart_on_sci_uart.1014538849"/>
+      <stack module="module.freertos.heap.4.1032118416"/>
     </context>
-    <context id="rtos.awsfreertos.thread.1150123618">
+    <context id="rtos.awsfreertos.thread.1546736575">
       <property id="_symbol" value="new_thread0"/>
       <property id="rtos.awsfreertos.thread.name" value="New Thread"/>
       <property id="rtos.awsfreertos.thread.stack" value="2048"/>
@@ -677,6 +559,11 @@
     <config id="config.driver.rzt.icu_inter_cpu_irq">
       <property id="config.driver.rzt.icu_inter_cpu_irq.param_checking_enable" value="config.driver.rzt.icu_inter_cpu_irq.param_checking_enable.enabled"/>
       <property id="config.driver.rzt.icu_inter_cpu_irq.multiplex_interrupt" value="config.driver.rzt.icu_inter_cpu_irq.multiplex_interrupt.disabled"/>
+    </config>
+    <config id="config.driver.openamp.generic">
+      <property id="config.driver.openamp.generic.virtio_driver_support" value="config.driver.openamp.generic.virtio_driver_support.enabled"/>
+      <property id="config.driver.openamp.generic.virtio_device_support" value="config.driver.openamp.generic.virtio_device_support.enabled"/>
+      <property id="config.driver.openamp.generic.vq_rx_empty_notify" value="config.driver.openamp.generic.vq_rx_empty_notify.disabled"/>
     </config>
     <config id="config.driver.rzt.sci_uart">
       <property id="config.driver.rzt.sci_uart.param_checking_enable" value="config.driver.rzt.sci_uart.param_checking_enable.enabled"/>
@@ -738,7 +625,6 @@
       <property id="config.awsfreertos.thread.include_uxtaskpriorityget" value="config.awsfreertos.thread.include_uxtaskpriorityget.enabled"/>
       <property id="config.awsfreertos.thread.include_vtaskdelete" value="config.awsfreertos.thread.include_vtaskdelete.enabled"/>
       <property id="config.awsfreertos.thread.include_vtasksuspend" value="config.awsfreertos.thread.include_vtasksuspend.enabled"/>
-      <property id="config.awsfreertos.thread.include_xresumefromisr" value="config.awsfreertos.thread.include_xresumefromisr.enabled"/>
       <property id="config.awsfreertos.thread.include_vtaskdelayuntil" value="config.awsfreertos.thread.include_vtaskdelayuntil.enabled"/>
       <property id="config.awsfreertos.thread.include_vtaskdelay" value="config.awsfreertos.thread.include_vtaskdelay.enabled"/>
       <property id="config.awsfreertos.thread.include_xtaskgetschedulerstate" value="config.awsfreertos.thread.include_xtaskgetschedulerstate.enabled"/>
@@ -746,7 +632,6 @@
       <property id="config.awsfreertos.thread.include_uxtaskgetstackhighwatermark" value="config.awsfreertos.thread.include_uxtaskgetstackhighwatermark.disabled"/>
       <property id="config.awsfreertos.thread.include_xtaskgetidletaskhandle" value="config.awsfreertos.thread.include_xtaskgetidletaskhandle.disabled"/>
       <property id="config.awsfreertos.thread.include_etaskgetstate" value="config.awsfreertos.thread.include_etaskgetstate.disabled"/>
-      <property id="config.awsfreertos.thread.include_xeventgroupsetbitfromisr" value="config.awsfreertos.thread.include_xeventgroupsetbitfromisr.enabled"/>
       <property id="config.awsfreertos.thread.include_xtimerpendfunctioncall" value="config.awsfreertos.thread.include_xtimerpendfunctioncall.disabled"/>
       <property id="config.awsfreertos.thread.include_xtaskabortdelay" value="config.awsfreertos.thread.include_xtaskabortdelay.disabled"/>
       <property id="config.awsfreertos.thread.include_xtaskgethandle" value="config.awsfreertos.thread.include_xtaskgethandle.disabled"/>

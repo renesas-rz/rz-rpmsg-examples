@@ -9,7 +9,7 @@
     <option key="#DeviceCommand#" value="R9A08G046L46GBG_CM33_0"/>
     <option key="#RTOS#" value="rtos.awsfreertos"/>
     <option key="#pinconfiguration#" value="R9A08G046L46GBG.pincfg"/>
-    <option key="#FSPVersion#" value="4.2.0"/>
+    <option key="#FSPVersion#" value="4.3.0"/>
     <option key="#ConfigurationFragments#" value="Renesas##BSP##Board##rzg3l_evk##"/>
     <option key="#SELECTED_TOOLCHAIN#" value="gcc-arm-embedded"/>
     <option key="#ToolchainVersion#" value="13.3.1.arm-13-24"/>
@@ -216,65 +216,65 @@
     <node id="board.clock.bclk.display" option="board.clock.bclk.display.value"/>
   </raClockConfiguration>
   <raComponentSelection>
-    <component apiversion="" class="Projects" condition="" group="rzg" subgroup="freertos_blinky_g3l" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Projects" condition="" group="rzg" subgroup="freertos_blinky_g3l" variant="" vendor="Renesas" version="4.3.0">
       <description>Simple application that blinks an LED using FreeRTOS.</description>
-      <originalPack>Renesas.RZG_freertos_blinky_g3l.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG_freertos_blinky_g3l.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Common" condition="" group="all" subgroup="fsp_common" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Common" condition="" group="all" subgroup="fsp_common" variant="" vendor="Renesas" version="4.3.0">
       <description>Board Support Package Common Files</description>
-      <originalPack>Renesas.RZ.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZ.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="HAL Drivers" condition="" group="rzg" subgroup="r_ioport" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="HAL Drivers" condition="" group="rzg" subgroup="r_ioport" variant="" vendor="Renesas" version="4.3.0">
       <description>I/O Port</description>
-      <originalPack>Renesas.RZG.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="HAL Drivers" condition="" group="rzg" subgroup="r_gtm" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="HAL Drivers" condition="" group="rzg" subgroup="r_gtm" variant="" vendor="Renesas" version="4.3.0">
       <description>General Timer</description>
-      <originalPack>Renesas.RZG.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Middleware" condition="" group="rzg" subgroup="rm_freertos_port" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="Middleware" condition="" group="rzg" subgroup="rm_freertos_port" variant="" vendor="Renesas" version="4.3.0">
       <description>FreeRTOS Port</description>
-      <originalPack>Renesas.RZG.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="RTOS" condition="" group="FreeRTOS" subgroup="all" variant="" vendor="AWS" version="11.1.0+fsp.4.2.0">
+    <component apiversion="" class="RTOS" condition="" group="FreeRTOS" subgroup="all" variant="" vendor="AWS" version="4.3.0">
       <description>FreeRTOS</description>
-      <originalPack>Amazon.FreeRTOS-Kernel.11.1.0+fsp.4.2.0.pack</originalPack>
+      <originalPack>Amazon.FreeRTOS-Kernel.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="CMSIS" condition="" group="CMSIS6" subgroup="CoreM" variant="" vendor="Arm" version="6.1.0+fsp.4.2.0">
+    <component apiversion="" class="CMSIS" condition="" group="CMSIS6" subgroup="CoreM" variant="" vendor="Arm" version="4.3.0">
       <description>Arm CMSIS Version 6 - Core</description>
-      <originalPack>Arm.CMSIS6.6.1.0+fsp.4.2.0.pack</originalPack>
+      <originalPack>Arm.CMSIS6.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="Heaps" condition="" group="FreeRTOS" subgroup="heap_4" variant="" vendor="AWS" version="11.1.0+fsp.4.2.0">
+    <component apiversion="" class="Heaps" condition="" group="FreeRTOS" subgroup="heap_4" variant="" vendor="AWS" version="4.3.0">
       <description>FreeRTOS - Memory Management - Heap 4</description>
-      <originalPack>Amazon.FreeRTOS-Kernel.11.1.0+fsp.4.2.0.pack</originalPack>
+      <originalPack>Amazon.FreeRTOS-Kernel.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="BSP" condition="" group="Board" subgroup="rzg3l_evk" variant="" vendor="Renesas" version="4.2.0">
-      <description>RZ/G3L SMARC Evaluation Board Kit Support Files (RZ/G3L)</description>
-      <originalPack>Renesas.RZG_board_rzg3l_evk.4.2.0.pack</originalPack>
-    </component>
-    <component apiversion="" class="Common" condition="" group="rzg" subgroup="fsp_common" variant="" vendor="Renesas" version="4.2.0">
-      <description>Board Support Package Common Files</description>
-      <originalPack>Renesas.RZG.4.2.0.pack</originalPack>
-    </component>
-    <component apiversion="" class="BSP" condition="" group="rzg3l" subgroup="device" variant="R9A08G046L46GBG" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="BSP" condition="" group="rzg3l" subgroup="device" variant="R9A08G046L46GBG" vendor="Renesas" version="4.3.0">
       <description>Board support package for R9A08G046L46GBG</description>
-      <originalPack>Renesas.RZG_mcu_rzg3l.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG_mcu_rzg3l.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="BSP" condition="" group="rzg3l" subgroup="device" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="BSP" condition="" group="rzg3l" subgroup="device" variant="" vendor="Renesas" version="4.3.0">
       <description>Board support package for RZG3L</description>
-      <originalPack>Renesas.RZG_mcu_rzg3l.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG_mcu_rzg3l.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="BSP" condition="" group="rzg3l" subgroup="fsp" variant="" vendor="Renesas" version="4.2.0">
+    <component apiversion="" class="BSP" condition="" group="rzg3l" subgroup="fsp" variant="" vendor="Renesas" version="4.3.0">
       <description>Board support package for RZ/G3L - FSP Data</description>
-      <originalPack>Renesas.RZG_mcu_rzg3l.4.2.0.pack</originalPack>
+      <originalPack>Renesas.RZG_mcu_rzg3l.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="HAL Drivers" condition="" group="rzg" subgroup="r_mhu_ns" variant="" vendor="Renesas" version="4.2.0">
-      <description>Message Handler Unit (NonSecure)</description>
-      <originalPack>Renesas.RZG.4.2.0.pack</originalPack>
+    <component apiversion="" class="BSP" condition="" group="Board" subgroup="rzg3l_evk" variant="" vendor="Renesas" version="4.3.0">
+      <description>RZ/G3L SMARC Evaluation Board Kit Support Files (RZ/G3L)</description>
+      <originalPack>Renesas.RZG_board_rzg3l_evk.4.3.0.pack</originalPack>
     </component>
-    <component apiversion="" class="library" condition="" group="OpenAMP-freertos" subgroup="all" variant="" vendor="Linaro" version="4.2.0">
+    <component apiversion="" class="Common" condition="" group="rzg" subgroup="fsp_common" variant="" vendor="Renesas" version="4.3.0">
+      <description>Board Support Package Common Files</description>
+      <originalPack>Renesas.RZG.4.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="library" condition="" group="OpenAMP-freertos" subgroup="all" variant="" vendor="Linaro" version="4.3.0">
       <description>Open Asymmetric Multi-Processing</description>
-      <originalPack>Linaro.OpenAMP-freertos.4.2.0.pack</originalPack>
+      <originalPack>Linaro.OpenAMP-freertos.4.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="rzg" subgroup="r_mhu_ns" variant="" vendor="Renesas" version="4.3.0">
+      <description>Message Handler Unit (NonSecure)</description>
+      <originalPack>Renesas.RZG.4.3.0.pack</originalPack>
     </component>
   </raComponentSelection>
   <raElcConfiguration/>
@@ -355,8 +355,8 @@
     </module>
     <module id="module.freertos.heap.4.4"/>
     <module id="module.middleware.rzg.rm_freertos_port.0"/>
-    <module id="module.driver.openamp.freertos.1903055903"/>
-    <module id="module.driver.rzg.mhu_ns.1386312416">
+    <module id="module.driver.openamp.freertos.1510461705"/>
+    <module id="module.driver.rzg.mhu_ns.996120790">
       <property id="module.driver.rzg.mhu_ns.name" value="g_mhu_ns0"/>
       <property id="module.driver.rzg.mhu_ns.channel" value="enum.mcu.mhu.channels.3"/>
       <property id="module.driver.rzg.mhu_ns.p_callback" value="NULL"/>
@@ -370,8 +370,8 @@
         <stack module="module.driver.rzg.timer_on_gtm.2" requires="module.middleware.rzg.rm_freertos_port.requires.gtm.ticker"/>
       </stack>
       <stack module="module.freertos.heap.4.4"/>
-      <stack module="module.driver.openamp.freertos.1903055903"/>
-      <stack module="module.driver.rzg.mhu_ns.1386312416"/>
+      <stack module="module.driver.openamp.freertos.1510461705"/>
+      <stack module="module.driver.rzg.mhu_ns.996120790"/>
     </context>
     <context id="rtos.awsfreertos.thread.0">
       <property id="_symbol" value="blinky_thread"/>
@@ -382,7 +382,7 @@
       <property id="rtos.awsfreertos.thread.allocation" value="rtos.awsfreertos.thread.allocation.dynamic"/>
       <property id="rtos.awsfreertos.thread.secure_context" value="rtos.awsfreertos.thread.secure_context.enable"/>
     </context>
-    <context id="rtos.awsfreertos.thread.1018579436">
+    <context id="rtos.awsfreertos.thread.651105156">
       <property id="_symbol" value="main_task"/>
       <property id="rtos.awsfreertos.thread.name" value="Main Task"/>
       <property id="rtos.awsfreertos.thread.stack" value="1024"/>
@@ -444,7 +444,6 @@
       <property id="config.awsfreertos.thread.include_uxtaskpriorityget" value="config.awsfreertos.thread.include_uxtaskpriorityget.enabled"/>
       <property id="config.awsfreertos.thread.include_vtaskdelete" value="config.awsfreertos.thread.include_vtaskdelete.enabled"/>
       <property id="config.awsfreertos.thread.include_vtasksuspend" value="config.awsfreertos.thread.include_vtasksuspend.enabled"/>
-      <property id="config.awsfreertos.thread.include_xresumefromisr" value="config.awsfreertos.thread.include_xresumefromisr.enabled"/>
       <property id="config.awsfreertos.thread.include_vtaskdelayuntil" value="config.awsfreertos.thread.include_vtaskdelayuntil.enabled"/>
       <property id="config.awsfreertos.thread.include_vtaskdelay" value="config.awsfreertos.thread.include_vtaskdelay.enabled"/>
       <property id="config.awsfreertos.thread.include_xtaskgetschedulerstate" value="config.awsfreertos.thread.include_xtaskgetschedulerstate.enabled"/>
@@ -452,7 +451,6 @@
       <property id="config.awsfreertos.thread.include_uxtaskgetstackhighwatermark" value="config.awsfreertos.thread.include_uxtaskgetstackhighwatermark.disabled"/>
       <property id="config.awsfreertos.thread.include_xtaskgetidletaskhandle" value="config.awsfreertos.thread.include_xtaskgetidletaskhandle.disabled"/>
       <property id="config.awsfreertos.thread.include_etaskgetstate" value="config.awsfreertos.thread.include_etaskgetstate.disabled"/>
-      <property id="config.awsfreertos.thread.include_xeventgroupsetbitfromisr" value="config.awsfreertos.thread.include_xeventgroupsetbitfromisr.enabled"/>
       <property id="config.awsfreertos.thread.include_xtimerpendfunctioncall" value="config.awsfreertos.thread.include_xtimerpendfunctioncall.disabled"/>
       <property id="config.awsfreertos.thread.include_xtaskabortdelay" value="config.awsfreertos.thread.include_xtaskabortdelay.disabled"/>
       <property id="config.awsfreertos.thread.include_xtaskgethandle" value="config.awsfreertos.thread.include_xtaskgethandle.disabled"/>
@@ -463,6 +461,11 @@
       <property id="config.awsfreertos.thread.include_time_and_task" value="config.awsfreertos.thread.include_time_and_task.disabled"/>
       <property id="config.awsfreertos.thread.debug_logging_name" value="Log Name"/>
       <property id="config.awsfreertos.thread.logging_level" value="config.awsfreertos.thread.logging_level.log_none"/>
+    </config>
+    <config id="config.driver.openamp.freertos">
+      <property id="config.driver.openamp.freertos.virtio_driver_support" value="config.driver.openamp.freertos.virtio_driver_support.enabled"/>
+      <property id="config.driver.openamp.freertos.virtio_device_support" value="config.driver.openamp.freertos.virtio_device_support.enabled"/>
+      <property id="config.driver.openamp.freertos.vq_rx_empty_notify" value="config.driver.openamp.freertos.vq_rx_empty_notify.disabled"/>
     </config>
     <config id="config.driver.rzg.gtm">
       <property id="config.driver.rzg.gtm.param_checking_enable" value="config.driver.rzg.gtm.param_checking_enable.bsp"/>
