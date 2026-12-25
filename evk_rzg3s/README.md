@@ -87,7 +87,7 @@ The **`<device>_rpmsg_<com_type>_example`** outputs the message tranfer progress
 #### CM33 sample program invocation with SEGGER J-Link
 1. Start the debug session by selecting one of the following configurations: **`<device>_rpmsg_<com_type>_example Debug_Flat`** or **`<device>_rpmsg_<com_type>_example Release_Flat`**
 
-2. When Debug Perspective is opened, Program Counter (PC) should be located at the top of Warm_Reset_S function. Then, you need to press **Resume** button.
+2. When Debug Perspective is opened, Program Counter (PC) should be located at the top of Entry_Function_S function. Then, you need to press **Resume** button.
 
 3. Program stops at the top of main function. So, please click the same button as the previous step to start example.
 
